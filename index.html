@@ -5,24 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cinderella">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c2260">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Grace’s Cinderella Story</title>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #141a45; font-family: "Avenir Next", "Nunito", "Trebuchet MS", system-ui, sans-serif;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; width: 100%; overscroll-behavior: none; }
-#stage { position: absolute; left: 50%; top: 50%; width: 1024px; height: 768px; transform-origin: center; overflow: hidden; border-radius: 18px; background: #1c2260; touch-action: none; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1024px; height: 768px; transform-origin: center; overflow: visible; touch-action: none; --ex: 0px; --ey: 0px; }
+#bg-wide { position: absolute; left: calc(-1 * var(--ex)); right: calc(-1 * var(--ex)); top: calc(-1 * var(--ey)); bottom: calc(-1 * var(--ey)); background: #1c2260; }
+#stage[data-screen="story"] #bg-wide { background: radial-gradient(circle at 50% 45%, #4a3f9a, #1a1750); }
 #stage.settling #scene { pointer-events: none; }
 #scene { position: absolute; inset: 0; }
-svg.full { position: absolute; inset: 0; width: 1024px; height: 768px; display: block; }
+svg.full { position: absolute; left: calc(-1 * var(--ex)); top: calc(-1 * var(--ey)); width: calc(1024px + 2 * var(--ex)); height: calc(768px + 2 * var(--ey)); display: block; }
 button { font: inherit; cursor: pointer; border: 0; padding: 0; background: none; touch-action: none; }
 button:focus-visible, [tabindex]:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
 
 /* HUD */
-#hud { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
-#hud .round { pointer-events: auto; position: absolute; top: 14px; width: 64px; height: 64px; border-radius: 50%; background: rgba(40, 34, 96, .78); border: 3px solid rgba(255, 255, 255, .7); color: #fff; font-size: 20px; }
+#hud { position: absolute; left: calc(-1 * var(--ex)); right: calc(-1 * var(--ex)); top: calc(-1 * var(--ey)); bottom: calc(-1 * var(--ey)); pointer-events: none; z-index: 20; }
+#hud .round { pointer-events: auto; position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); width: 64px; height: 64px; border-radius: 50%; background: rgba(40, 34, 96, .78); border: 3px solid rgba(255, 255, 255, .7); color: #fff; font-size: 20px; }
 #hud .round svg { width: 44px; height: 44px; display: block; margin: auto; }
 #btn-home { left: 14px; } #btn-parent { right: 14px; opacity: .5; }
-#hud .round.small { width: 52px; height: 52px; top: 20px; }
+#hud .round.small { width: 52px; height: 52px; top: calc(20px + env(safe-area-inset-top, 0px)); }
 [hidden] { display: none !important; }
 #caption { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 860px; padding: 10px 22px; border-radius: 22px; background: rgba(28, 24, 70, .88); color: #fff; font-size: 20px; line-height: 1.3; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 30; }
 #caption.on { opacity: 1; }
@@ -74,7 +82,6 @@ svg g { transform-box: fill-box; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 
 /* story cards */
-#stage[data-screen="story"] #scene { background: radial-gradient(circle at 50% 40%, #4a3f9a, #1a1750); }
 .card { position: absolute; left: 92px; top: 96px; width: 840px; height: 500px; padding: 14px; border-radius: 36px; background: #fffbe6; border: 6px solid #e0a72a; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); animation: cardin .5s ease-out; }
 .card-art { width: 100%; height: 100%; border-radius: 24px; display: block; }
 @keyframes cardin { from { transform: scale(.85) rotate(-2deg); opacity: 0; } }
@@ -168,7 +175,7 @@ span.hanger svg { width: 70%; }
 #stage[data-screen="c2"] #c2-next { right: auto; left: 760px; bottom: 26px; width: 112px; height: 112px; }
 
 /* grown-ups */
-#parent { position: absolute; inset: 0; background: rgba(10, 8, 40, .7); z-index: 50; display: flex; align-items: center; justify-content: center; }
+#parent { position: absolute; left: calc(-1 * var(--ex)); right: calc(-1 * var(--ex)); top: calc(-1 * var(--ey)); bottom: calc(-1 * var(--ey)); background: rgba(10, 8, 40, .7); z-index: 50; display: flex; align-items: center; justify-content: center; }
 .parent-card { width: 560px; padding: 28px; border-radius: 26px; background: #fff; color: #2a2550; font-size: 18px; line-height: 1.4; display: flex; flex-direction: column; gap: 12px; -webkit-user-select: text; user-select: text; }
 .parent-card input[type=checkbox] { width: 28px; height: 28px; vertical-align: middle; margin-right: 10px; }
 .parent-card h2 { margin: 0; font-size: 26px; }
@@ -184,6 +191,7 @@ span.hanger svg { width: 70%; }
 </head>
 <body>
 <div id="stage" data-screen="title">
+  <div id="bg-wide"></div>
   <div id="scene"></div>
   <div id="hud">
     <button id="btn-home" class="round" aria-label="Back to the kingdom" hidden></button>
@@ -350,6 +358,9 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
       '<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7935c"/><stop offset="1" stop-color="#a87443"/></linearGradient>' +
       '<linearGradient id="attic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f6b"/><stop offset="1" stop-color="#6a4f9a"/></linearGradient>' +
       '<radialGradient id="pumpkin-glow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="ballwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2f6e"/><stop offset=".7" stop-color="#c9799b"/><stop offset="1" stop-color="#f3c6a0"/></linearGradient>' +
+      '<linearGradient id="ballfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d59a"/><stop offset="1" stop-color="#b98a4e"/></linearGradient>' +
+      '<linearGradient id="parlour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9e0"/><stop offset="1" stop-color="#e9b9c8"/></linearGradient>' +
       '</defs>';
   }
 
@@ -530,9 +541,39 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
       '<g fill="#ffe9a0"><rect x="82" y="34" width="16" height="26" rx="8"/><rect x="9" y="62" width="14" height="22" rx="7"/><rect x="157" y="62" width="14" height="22" rx="7"/><path d="M76,150 v-34 a14,14 0 0 1 28,0 v34 Z"/></g></g>';
   }
 
+
+  /* Everything outside the 1024 x 768 core. Each scene's bands of colour carry on to the edges of the screen,
+     so the picture fills an iPad of any shape. Drawn first; the scene itself is drawn on top. */
+  function wide(kind) {
+    var L = -440, W = 1904, T = -540, B = 768;
+    function band(y, h, fill) { return '<rect x="' + L + '" y="' + y + '" width="' + W + '" height="' + h + '" fill="' + fill + '"/>'; }
+    function side(yl, yr, fill) { return '<rect x="' + L + '" y="' + yl + '" width="' + (-L + 2) + '" height="' + (B - yl + 540) + '" fill="' + fill + '"/><rect x="1022" y="' + yr + '" width="442" height="' + (B - yr + 540) + '" fill="' + fill + '"/>'; }
+    var farStars = '<g transform="translate(-440,0)">' + stars(26, 440, 380, 21) + '</g><g transform="translate(1024,0)">' + stars(26, 440, 380, 33) + '</g>';
+    var s = '';
+    if (kind === 'title' || kind === 'map' || kind === 'garden' || kind === 'stairs') {
+      s += band(T, 540, '#1c2260') + band(0, 768, 'url(#sky-night)') + '<g transform="translate(-440,-300)">' + stars(40, 1904, 300, 51) + '</g>' + farStars;
+      if (kind === 'title') s += side(560, 520, '#5fa37a') + side(660, 620, '#74bf86') + band(B, 540, '#74bf86');
+      if (kind === 'map') s += side(430, 400, '#4f6fb0') + side(520, 470, '#5fa37a') + side(640, 600, '#74bf86') + band(B, 540, '#74bf86');
+      if (kind === 'garden') s += side(500, 500, '#4f8f6c') + side(600, 600, '#5fa37a') + band(B, 540, '#5fa37a');
+      if (kind === 'stairs') s += side(560, 560, '#4b4a86') + band(B, 540, '#4b4a86');
+    } else if (kind === 'kitchen') {
+      s += band(T, 540, '#f9ecd0') + band(0, 768, 'url(#wall)') + band(540, 228, 'url(#wood)') + band(B, 540, '#a87443') + '<path d="M' + L + ',540 H1464" stroke="#8a5a2b" stroke-width="5"/>';
+      for (var i = 0; i < 10; i++) { var bx = (i % 2 ? 1040 : -400) + (i * 67) % 330, by = 40 + (i * 113) % 430; s += '<rect x="' + bx + '" y="' + by + '" width="64" height="30" rx="9" fill="none" stroke="#dcc291" stroke-width="2" opacity=".7"/>'; }
+    } else if (kind === 'attic') {
+      s += band(T, 540, '#2c2355') + band(0, 768, 'url(#attic)') + band(640, 128, 'url(#wood)') + band(B, 540, '#a87443') +
+        '<path d="M-440,0 L0,0 L0,120 L-440,223 Z M1464,0 L1024,0 L1024,120 L1464,223 Z" fill="#2c2355"/>' +
+        '<path d="M-440,223 L0,120 M1024,120 L1464,223" fill="none" stroke="#8a5a2b" stroke-width="16"/><path d="M' + L + ',640 H1464" stroke="#8a5a2b" stroke-width="5"/>';
+    } else if (kind === 'ballroom') {
+      s += band(T, 540, '#5b2f6e') + band(0, 768, 'url(#ballwall)') + band(520, 248, 'url(#ballfloor)') + band(B, 540, '#b98a4e') + '<path d="M' + L + ',520 H1464" stroke="#8a5a2b" stroke-width="6"/>';
+    } else if (kind === 'parlour') {
+      s += band(T, 540, '#f6d9e0') + band(0, 768, 'url(#parlour)') + band(600, 168, 'url(#wood)') + band(B, 540, '#a87443') + '<path d="M' + L + ',600 H1464" stroke="#8a5a2b" stroke-width="5"/>';
+    }
+    return s;
+  }
+
   /* The kingdom map. flags: {c1done, c2done} */
   function map(flags) {
-    var s = '<rect width="1024" height="768" fill="url(#sky-night)"/>' + stars(60, 1024, 380, 11) +
+    var s = wide('map') + stars(60, 1024, 380, 11) +
       moon(880, 112, 50) +
       '<path d="M0,430 Q200,340 420,410 T820,380 T1024,400 V768 H0 Z" fill="#4f6fb0"/>' +
       '<path d="M0,520 Q260,430 520,500 T1024,470 V768 H0 Z" fill="#5fa37a"/>' +
@@ -570,7 +611,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
 
   /* Chapter 1 kitchen. Returns background only; hiding places are added by ch1.js. */
   function kitchen() {
-    var s = '<rect width="1024" height="768" fill="url(#wall)"/>';
+    var s = wide('kitchen');
     for (var i = 0; i < 14; i++) { var bx = (i * 173) % 980, by = 30 + (i * 97) % 440; s += '<rect x="' + bx + '" y="' + by + '" width="64" height="30" rx="9" fill="none" stroke="#dcc291" stroke-width="2" opacity=".7"/>'; }
     // window
     s += '<g><path d="M380,360 V190 a130,130 0 0 1 260,0 V360 Z" fill="url(#sky-day)" stroke="#8a5a2b" stroke-width="10"/>' +
@@ -597,7 +638,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   }
 
   function attic() {
-    var s = '<rect width="1024" height="768" fill="url(#attic)"/>' +
+    var s = wide('attic') +
       '<path d="M0,0 L512,-160 L1024,0 V120 L512,0 L0,120 Z" fill="#2c2355"/>' +
       '<path d="M0,120 L512,0 L1024,120" fill="none" stroke="#8a5a2b" stroke-width="16"/>' +
       '<g><circle cx="250" cy="250" r="96" fill="#1c2260" stroke="#8a5a2b" stroke-width="10"/><circle cx="286" cy="222" r="30" fill="#fff6c9"/>' + '<g transform="translate(160,170)">' + stars(12, 180, 150, 5) + '</g>' +
@@ -610,7 +651,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   window.Art = {
     INK: INK, PLAIN: PLAIN, PALETTE: PALETTE, PARTS: PARTS, SHAPES: SHAPES,
     defs: defs, sticker: sticker, cinderella: cinderella, murphy: murphy, mouse: mouse, lucifer: lucifer,
-    frog: frog, dust: dust, item: item, tell: tell, treat: treat, map: map, kitchen: kitchen, attic: attic, palace: palace, stars: stars, moon: moon
+    frog: frog, dust: dust, item: item, tell: tell, treat: treat, map: map, kitchen: kitchen, attic: attic, palace: palace, stars: stars, moon: moon, wide: wide
   };
 })();
 
@@ -832,10 +873,10 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
     if (!st.lucifer) { again(y, 'wiggle'); return; }
     st.busy = true; st.lucifer = false; y.classList.remove('call'); clearHint();
     var l = $('#lucifer'); l.classList.add('awake');
-    tween(y, { x: 345, y: 726, s: 1 }, { x: 1090, y: 740, s: 1 }, 1500);
+    tween(y, { x: 345, y: 726, s: 1 }, { x: 1090 + App.ex(), y: 740, s: 1 }, 1500);
     App.later(function () {
       Voice.say('c1_lucifer_moves');
-      tween(l, { x: 806, y: 614, s: 1 }, { x: 1080, y: 650, s: 1 }, 1100, function () {
+      tween(l, { x: 806, y: 614, s: 1 }, { x: 1080 + App.ex(), y: 650, s: 1 }, 1100, function () {
         // he peeks back in from the edge, out of the way
         l.setAttribute('transform', 'translate(884,476) scale(.8)'); l.classList.add('peek');
         st.busy = false;
@@ -1075,7 +1116,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   }
   /* Where on Cinderella a tap landed, worked out from the picture's own box (reliable when the stage is scaled). */
   function localPoint(x, y) {
-    var r = $('#c2-cind').ownerSVGElement.getBoundingClientRect();
+    var r = document.getElementById('stage').getBoundingClientRect();   // the stage is always the 1024 x 768 core, however wide the picture is drawn
     return { x: ((x - r.left) * 1024 / r.width - CX) / CK, y: ((y - r.top) * 768 / r.height - CY) / CK };
   }
   function partAt(x, y) {
@@ -1174,13 +1215,33 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
 
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-  function fit() {
-    var k = Math.min(window.innerWidth / 1024, window.innerHeight / 768);
-    stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  /* Full-screen layout. The game is designed on a 1024 x 768 core that always fits inside the visible screen;
+     the pictures are drawn wider (and taller) than the core so they reach every edge of the iPad.
+     EX and EY are how far, in stage units, the screen extends past the core on each side. */
+  var EX = 0, EY = 0;
+  function viewBox() { return (-EX) + ' ' + (-EY) + ' ' + (1024 + 2 * EX) + ' ' + (768 + 2 * EY); }
+  function stretch() {
+    scene.querySelectorAll('svg.full').forEach(function (el) { el.setAttribute('viewBox', viewBox()); });
   }
-  window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit); fit();
+  function fit() {
+    var vv = window.visualViewport;
+    // Safari's bars change the visible height; visualViewport is the part she can actually see.
+    var w = vv ? vv.width : window.innerWidth, h = vv ? vv.height : window.innerHeight;
+    var ox = vv ? vv.offsetLeft : 0, oy = vv ? vv.offsetTop : 0;
+    if (!(w > 0 && h > 0)) return;
+    var k = Math.min(w / 1024, h / 768);
+    EX = Math.min(420, Math.max(0, (w / k - 1024) / 2)); EY = Math.min(520, Math.max(0, (h / k - 768) / 2));
+    stage.style.left = (ox + w / 2) + 'px'; stage.style.top = (oy + h / 2) + 'px';
+    stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+    stage.style.setProperty('--ex', EX + 'px'); stage.style.setProperty('--ey', EY + 'px');
+    stretch();
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  }
+  window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 350); });
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
+  window.addEventListener('pageshow', fit); fit();
 
-  function svg(inner, cls, vb) { return '<svg class="' + (cls || 'full') + '" viewBox="' + (vb || '0 0 1024 768') + '" xmlns="http://www.w3.org/2000/svg">' + Art.defs() + inner + '</svg>'; }
+  function svg(inner, cls, vb) { return '<svg class="' + (cls || 'full') + '" viewBox="' + (vb || viewBox()) + '" xmlns="http://www.w3.org/2000/svg">' + Art.defs() + inner + '</svg>'; }
   var showCount = 0;
   function show(name, html) {
     clearTimers(); Voice.stop(); fx.innerHTML = ''; idle(null);
@@ -1236,7 +1297,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   // ---------- title ----------
   function title() {
     show('title', svg(
-      '<rect width="1024" height="768" fill="url(#sky-night)"/>' + Art.stars(70, 1024, 500, 3) +
+      Art.wide('title') + Art.stars(70, 1024, 500, 3) +
       Art.moon(900, 300, 56) + Art.palace(640, 300, 1.2) +
       '<path d="M0,560 Q300,470 600,540 T1024,520 V768 H0 Z" fill="#5fa37a"/><path d="M0,660 Q300,590 600,640 T1024,620 V768 H0 Z" fill="#74bf86"/>' +
       '<g transform="translate(150,230) scale(1.05)">' + Art.cinderella(S.gown) + '</g>' +
@@ -1332,7 +1393,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   var parent = document.getElementById('parent'), holdT = null, pb = document.getElementById('btn-parent');
   function openParent() {
     var have = Object.keys(window.CQ_AUDIO_DATA || {}).length, total = Object.keys(window.CQ_LINES || {}).length;
-    document.getElementById('parent-info').textContent = 'Version 5, chapters 1 and 2. Narrator recordings built into this file: ' + have + ' of ' + total +
+    document.getElementById('parent-info').textContent = 'Version 6 (full screen), chapters 1 and 2. Narrator recordings built into this file: ' + have + ' of ' + total +
       '. Lines without a recording appear as words on the screen. Progress and gowns are saved in this browser on this device.';
     document.getElementById('opt-captions').checked = S.captions; document.getElementById('opt-sound').checked = S.sound; parent.hidden = false;
   }
@@ -1351,7 +1412,7 @@ window.CQ_AUDIO_DATA = {"home_first": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0
   parent.addEventListener('click', function (e) { if (e.target === parent) closeParent(); });
 
   Voice.setSound(S.sound); Voice.setCaptions(S.captions);
-  window.App = { svg: svg, show: show, home: home, story: story, sparkle: sparkle, point: point, trail: trail, later: later, idle: idle, collar: collar, scene: scene, title: title };
+  window.App = { ex: function () { return EX; }, ey: function () { return EY; }, svg: svg, show: show, home: home, story: story, sparkle: sparkle, point: point, trail: trail, later: later, idle: idle, collar: collar, scene: scene, title: title };
   title();
 })();
 
