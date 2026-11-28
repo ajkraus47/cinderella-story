@@ -1,0 +1,2 @@
+Source files for the game, kept here so the Mac that records the narrator can fetch them.
+The playable page is ../index.html.

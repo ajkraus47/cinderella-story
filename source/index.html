@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cinderella">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c2260">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Grace’s Cinderella Story</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" data-screen="title">
+  <div id="bg-wide"></div>
+  <div id="scene"></div>
+  <div id="hud">
+    <button id="btn-home" class="round" aria-label="Back to the kingdom" hidden></button>
+    <button id="btn-parent" class="round small" aria-label="Grown-ups: hold for two seconds">•••</button>
+  </div>
+  <div id="caption" aria-live="polite"></div>
+  <div id="fx"></div>
+  <div id="parent" hidden>
+    <div class="parent-card">
+      <h2>For grown-ups</h2>
+      <p id="parent-info"></p>
+      <label><input type="checkbox" id="opt-sound"> Sound on (narrator and sound effects)</label>
+      <label><input type="checkbox" id="opt-captions"> Show the narrator’s words on screen</label>
+      <button id="parent-ch1">Open chapter 1 again from the start</button>
+      <button id="parent-reset">Start the whole story over (keeps saved gowns)</button>
+      <button id="parent-close">Close</button>
+    </div>
+  </div>
+</div>
+<script src="js/audio-data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art2.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ch1.js"></script>
+<script src="js/ch2.js"></script>
+<script src="js/ch3.js"></script>
+<script src="js/ch4.js"></script>
+<script src="js/ch5.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

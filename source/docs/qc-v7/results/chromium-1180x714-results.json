@@ -1,0 +1,427 @@
+{
+ "run": "chromium-1180x714",
+ "results": [
+  {
+   "name": "layout title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home after play",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout home",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no sleeping places on the map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "first visit shows story",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 story",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 is chapter 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 round 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 wrong taps find nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 found pot",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "name": "round 1 found basket",
+   "ok": true,
+   "detail": "got 2"
+  },
+  {
+   "name": "round 1 Lucifer blocks cushion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 found cushion",
+   "ok": true,
+   "detail": "got 3"
+  },
+  {
+   "name": "round 1 treats appear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 treats 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 end 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "first finish shows surprise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 returns home",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 1 saved",
+   "ok": true,
+   "detail": "{\"round\":1,\"done\":1}"
+  },
+  {
+   "name": "round 2 is chapter 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 round 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 2 wrong taps find nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 2 found cupboard",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "name": "round 2 found teapot",
+   "ok": true,
+   "detail": "got 2"
+  },
+  {
+   "name": "round 2 found rug",
+   "ok": true,
+   "detail": "got 3"
+  },
+  {
+   "name": "round 2 treats appear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 treats 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 end 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 2 returns home",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 2 saved",
+   "ok": true,
+   "detail": "{\"round\":2,\"done\":2}"
+  },
+  {
+   "name": "round 3 is chapter 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 round 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 3 wrong taps find nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 3 found boot",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "name": "round 3 Lucifer blocks cushion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 3 found cushion",
+   "ok": true,
+   "detail": "got 2"
+  },
+  {
+   "name": "round 3 found jar",
+   "ok": true,
+   "detail": "got 3"
+  },
+  {
+   "name": "round 3 treats appear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 treats 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c1 end 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 3 returns home",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 3 saved",
+   "ok": true,
+   "detail": "{\"round\":0,\"done\":3}"
+  },
+  {
+   "name": "chapter 2 opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c2 start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "plain gown twirl does not save",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tap bodice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bodice painted with default colour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every gown part can be painted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "undo changes the gown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wish 1 granted",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "crown sparkle unlocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all three wishes granted",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "layout c2 all wishes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "three sparkles placed",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "sparkles sit on Cinderella",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tapping a sparkle removes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skirt shape 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skirt shape 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "twirl saves to closet",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "next button appears after first twirl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c2 after twirl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "same gown is not saved twice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second gown saved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "closet gown worn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chapter 2 surprise shows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layout c2 surprise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home after chapter 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chapter 2 saved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reload keeps progress",
+   "ok": true,
+   "detail": "{\"c1\":{\"round\":0,\"done\":3},\"c2\":{\"done\":1,\"wishes\":3,\"savedSaid\":true},\"closet\":2}"
+  },
+  {
+   "name": "reload keeps gown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "return to chapter 2 keeps unlocked sparkles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home button works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "quick tap does not open grown-ups",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no sound button a child can tap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "two-second hold opens grown-ups",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "grown-up can turn sound off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sound off shows caption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "grown-up can turn sound back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "random tapping in c1 leaves a working screen",
+   "ok": true,
+   "detail": "c1"
+  },
+  {
+   "name": "random tapping in c2 leaves a working screen",
+   "ok": true,
+   "detail": "c2"
+  },
+  {
+   "name": "home button still works after mashing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "logs": [],
+ "voice": [
+  "home_back",
+  "c2_start",
+  "c1_start",
+  "c1_start",
+  "c1_murphy_hint",
+  "c1_lucifer",
+  "c1_found_ribbon",
+  "c2_start",
+  "c2_twirl_hint"
+ ]
+}
