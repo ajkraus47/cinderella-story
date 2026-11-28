@@ -1,0 +1,47 @@
+[
+ {
+  "name": "bells are dim while the narrator gives the instruction",
+  "ok": true,
+  "detail": "0.5,0.5,0.5,0.5"
+ },
+ {
+  "name": "bells are bright on her turn",
+  "ok": true,
+  "detail": "1,1,1,1"
+ },
+ {
+  "name": "bells dim again after a right tune, while praise plays",
+  "ok": true,
+  "detail": "0.5,0.5,0.5,0.5"
+ },
+ {
+  "name": "round 2 tune: bells that rang earlier are dimmed again (never more than one bright)",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "name": "not guided before she asks",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Murphy on her turn turns the waiting glow on",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "\"That is just Gus\" starts within a second of the tap, over the instruction",
+  "ok": true,
+  "detail": "c5_start,c1_decoy_gus"
+ },
+ {
+  "name": "chapter 3 Murphy has room below him at 1024x768",
+  "ok": true,
+  "detail": "757"
+ },
+ {
+  "name": "no script errors",
+  "ok": true,
+  "detail": ""
+ }
+]

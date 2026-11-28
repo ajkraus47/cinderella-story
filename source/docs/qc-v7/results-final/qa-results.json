@@ -1,0 +1,182 @@
+[
+ {
+  "name": "both chapters are open from the first visit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "only the chapter 1 badge pulses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "map nudges after a quiet while",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "a line said twice does not leave the voice stuck",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "early taps on the story arrow are ignored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "impatient second tap does not wake the cat",
+  "ok": true,
+  "detail": "home_first,c1_story,c1_start"
+ },
+ {
+  "name": "quiet kitchen: Murphy hops but gives no answer",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "no hint line unless she asks",
+  "ok": true,
+  "detail": "home_first,c1_story,c1_start"
+ },
+ {
+  "name": "tapping Murphy gives the paw prints and the glow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "first cat tap: yarn not yet calling",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "second cat tap: yarn bounces and a hand points at it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Murphy points to the yarn when the cat is in the way",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "treats appear",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "credit is saved as soon as everything is found",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "treat tray leaves room for the trick",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "double tap does not skip the ending card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "after chapter 1 the gown badge is the one that pulses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "home button after finding everything keeps the star",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "wishes already true are granted on arrival (2)",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "name": "wish shown on the gown, the swatch and by a hand",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "white on white is still a plain gown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "dragging a colour onto the skirt paints it",
+  "ok": true,
+  "detail": "#86dcb4"
+ },
+ {
+  "name": "sparkle lands under the finger at 1180x820",
+  "ok": true,
+  "detail": "3.9px at scale 1.07"
+ },
+ {
+  "name": "sparkle lands under the finger at 820x1180",
+  "ok": true,
+  "detail": "3.3px at scale 0.80"
+ },
+ {
+  "name": "sparkle lands under the finger at 1366x1024",
+  "ok": true,
+  "detail": "6.6px at scale 1.33"
+ },
+ {
+  "name": "full closet: favourite she edited is kept",
+  "ok": true,
+  "detail": "[{\"bodice\":\"#f78fb8\"},{\"bodice\":\"#b592ec\"},{\"bodice\":\"#ffd65c\"},{\"bodice\":\"#86dbb2\"},{\"bodice\":\"#ee6b6b\"},{\"bodice\":\"#ee6b6b\",\"skirt\":\"#3d4f9c\"}]"
+ },
+ {
+  "name": "full closet: the oldest gown made room",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "undo restores the closet highlight",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "name": "arrow shows and the star calms after the first twirl",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "arrow is bigger than the star",
+  "ok": true,
+  "detail": "119 vs 83"
+ },
+ {
+  "name": "twirl praise and closet line are both said even after a hint",
+  "ok": true,
+  "detail": "c2_start,c2_stickers,c2_twirl,c2_saved"
+ },
+ {
+  "name": "quiet while after twirl: a hand shows the arrow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "one tap on start-over does nothing yet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "start over gives a plain gown and keeps the closet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "no paw prints follow her to the map",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "no script errors",
+  "ok": true,
+  "detail": ""
+ }
+]

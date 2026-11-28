@@ -1,0 +1,272 @@
+[
+ {
+  "name": "map shows five open chapters",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout home",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c3 opens its story card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c3 scene",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c3 wand",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "panel hidden before the wand",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "three taps make the coach",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c3 design",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "choices are saved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "square wheels wobble and come back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "tall star bonks the tree and comes back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Murphy points at a different top",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "a good coach rides away",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c3 done",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c3 ending card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "back on the map with the coach",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "next badge is now chapter 1 (not yet done) ",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c4 scene",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c4 echo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bells play, then it is her turn",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "a wrong bell is gentle and replays",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chandelier 1 lit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chandelier 2 lit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chandelier 3 lit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "compose tools appear",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c4 compose",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "empty tune does not dance",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "six notes kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "undo removes one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "dance style saved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "the dance finishes the chapter",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c4 done",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "home after c4",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c5 stairs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c5 stairs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "frog decoy on the stairs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "empty place",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Murphy hint ring",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "slipper found, arrow appears",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "layout c5 parlour",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Gus is a silly miss",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "frog is a silly miss",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "it fits Cinderella",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "the end card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "home after c5 with chapters 1 and 2 unplayed: welcome back, not \"whole story\"",
+  "ok": true,
+  "detail": "c5_fits,c5_end,home_back"
+ },
+ {
+  "name": "the next badge pulses (ring animation, opacity moves)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c5 as the last unfinished chapter",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Murphy is not under the gold arrow in the parlour",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "home, all done line",
+  "ok": true,
+  "detail": "home c5_try,c5_fits,c5_end,home_all_done"
+ },
+ {
+  "name": "Gus under the rug is fully on screen",
+  "ok": true,
+  "detail": "708-774 of 1024"
+ },
+ {
+  "name": "progress survives reload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "replay skips the story card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "round 2 slipper is in the left urn",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "no script errors",
+  "ok": true,
+  "detail": ""
+ }
+]
