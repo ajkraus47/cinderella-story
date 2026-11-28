@@ -51,7 +51,7 @@ svg g { transform-box: fill-box; }
 .badge-ring { transform-box: fill-box; transform-origin: center; opacity: 0; }
 .go.next .badge-ring { animation: ring 1.8s ease-in-out infinite; }
 .zz { font: 700 24px Georgia, serif; fill: #fff; opacity: .85; animation: floatz 2.6s ease-in-out infinite; }
-@keyframes ring { 0%, 100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.3); opacity: .1; } }
+@keyframes ring { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.35); opacity: .15; } }
 .place.soon { opacity: .9; }
 .place.soon.glowing { opacity: 1; }
 .wobble { transform-origin: center bottom; animation: wobble .6s; }

@@ -27,7 +27,7 @@
     st = { phase: 'wand', taps: 0, busy: false, driving: false, done: false, first: false, last: '' };
     var s = Art.garden() +
       '<g id="c3-fg" class="toy" transform="translate(36,330)">' + Art.godmother() + '</g>' +
-      '<g id="c3-murphy" class="toy" transform="translate(60,652) scale(.6)">' + Art.murphy(App.collar()) + '</g>' +
+      '<g id="c3-murphy" class="toy" transform="translate(60,642) scale(.6)">' + Art.murphy(App.collar()) + '</g>' +
       '<g id="rig" transform="translate(0,0)">' +
         '<g id="c3-pumpkin" class="toy" transform="translate(400,604) scale(1)">' + pumpkin() + '</g>' +
         '<g id="c3-mice"><g transform="translate(540,574)">' + Art.mouse('jaq') + '</g><g transform="translate(626,572)">' + Art.mouse('gus') + '</g></g>' +

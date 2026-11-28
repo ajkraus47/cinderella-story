@@ -54,11 +54,12 @@
     var p = el.play();
     if (p && p.catch) p.catch(function () { if (g === gen && !missing[id]) { missing[id] = true; silent(); } });
   }
-  function say(id, done) {
+  /* now = true lets a reaction speak at once (used where she has plainly already understood the instruction). */
+  function say(id, done, now) {
     var line = LINES[id];
     if (!line) { if (done) done(); return; }
     if (cur && cur.id === id) { if (done) done(); return; }
-    if (line.kind === 'reaction' && cur && cur.kind !== 'reaction') { pending = { id: id, done: done }; return; }
+    if (line.kind === 'reaction' && !now && cur && cur.kind !== 'reaction') { pending = { id: id, done: done }; return; }
     start(id, done);
   }
 

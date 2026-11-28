@@ -23,7 +23,7 @@
     return '<g fill="#3f8f57" stroke="#2c6b3f" stroke-width="3.5"><circle cx="34" cy="60" r="34"/><circle cx="92" cy="60" r="34"/><circle cx="63" cy="36" r="38"/></g><g fill="#fff"><circle cx="40" cy="44" r="5"/><circle cx="84" cy="52" r="5"/><circle cx="62" cy="22" r="5"/></g>';
   }
   function rug() {
-    return '<path d="M0,40 Q60,-10 120,40 L120,58 Q60,20 0,58 Z" fill="#d9716a" stroke="#a5453f" stroke-width="3.5" stroke-linejoin="round"/><path d="M10,46 Q60,4 110,46" fill="none" stroke="#ffd65c" stroke-width="4"/>';
+    return '<path d="M0,40 Q60,-10 120,40 L120,58 Q60,20 0,58 Z" fill="#8c7be0" stroke="#5b4bb5" stroke-width="3.5" stroke-linejoin="round"/><path d="M10,46 Q60,4 110,46" fill="none" stroke="#ffd65c" stroke-width="4"/>';
   }
   /* art, where it sits, the tap area [x, y, w, h], and where the thing inside pops out */
   var SPOTS = {
@@ -77,9 +77,9 @@
         fly(sl, { x: x - 40, y: y - 30, s: 1 }, { x: 452, y: 250, s: 1.5 }, 900, function () { App.sparkle(512, 290, 16); });
         App.later(function () { g.classList.remove('open'); st.busy = false; document.getElementById('c5-next').hidden = false; }, 1500);
       }, 350);
-    } else if (id === r.frog) { App.later(function () { show(Art.frog(), 1.5); Voice.sfx('nope'); Voice.say('c1_decoy_frog'); }, 300); close(2000); }
-    else if (id === r.gus) { App.later(function () { show(Art.mouse('gus'), 1.1); Voice.sfx('nope'); Voice.say('c1_decoy_gus'); }, 300); close(2000); }
-    else { App.later(function () { show(Art.dust(), 1.2); Voice.sfx('nope'); Voice.say('c1_decoy_empty'); }, 300); close(1500); }
+    } else if (id === r.frog) { App.later(function () { show(Art.frog(), 1.5); Voice.sfx('nope'); Voice.say('c1_decoy_frog', null, true); }, 300); close(2000); }
+    else if (id === r.gus) { App.later(function () { show(Art.mouse('gus'), 1.1); Voice.sfx('nope'); Voice.say('c1_decoy_gus', null, true); }, 300); close(2000); }
+    else { App.later(function () { show(Art.dust(), 1.2); Voice.sfx('nope'); Voice.say('c1_decoy_empty', null, true); }, 300); close(1500); }
   }
   function clearHint() { var h = $('#hint5'); if (h) h.innerHTML = ''; if (st) st.hinting = false; }
   /* Murphy's hint, only when she taps him: paw prints to the right hiding place, which then glows. */

@@ -44,7 +44,7 @@
     document.getElementById('c4-next').onclick = complete;
     $('#c4-murphy').addEventListener('click', help);
     $('#c4-gus').addEventListener('click', function () { again($('#c4-gus'), 'bounce'); if (st.phase === 'echo' && st.turn) playSeq(false); });
-    marks();
+    marks(); listening(true);
     App.later(function () { Voice.say('c4_start'); whenQuiet(function () { newSeq(); }); }, 500);
     App.idle(nudge, 20000, 30000);
   }
@@ -61,6 +61,7 @@
   function ring(i, quiet) {
     var g = $('.bell[data-bell="' + i + '"]'); if (!g) return;
     again(g, 'ring'); if (!quiet) Voice.note(BELLS[i].f, 0.7);
+    clearTimeout(g._rt); g._rt = setTimeout(function () { g.classList.remove('ring'); }, 650);   // so it dims again while she is listening
   }
   function newSeq() {
     var n = LENGTHS[st.round], seq = [], last = -1;
@@ -97,14 +98,14 @@
     if (i === st.seq[st.at]) {
       st.ok = { i: i, t: now }; st.at++;
       if (st.at < st.seq.length) { if (st.guided) want(); return; }
-      st.turn = false; clearWant();
+      st.turn = false; clearWant(); if (st.round + 1 < LENGTHS.length) listening(true);
       var ch = $('.ch[data-ch="' + st.round + '"] .chandelier'); if (ch) ch.classList.add('lit');
       App.later(function () { Voice.sfx('found'); App.sparkle([250, 512, 774][st.round - 1] || 250, 110, 18); }, 350);
       st.round++;
       if (st.round >= LENGTHS.length) { App.later(compose, 1200); return; }
       App.later(function () { Voice.say('c4_echo_good'); whenQuiet(newSeq); }, 500);
     } else {
-      st.turn = false; st.misses++; clearWant();
+      st.turn = false; st.misses++; clearWant(); listening(true);
       if (st.misses >= 2) st.guided = true;     // after two tries the bells light up one at a time and wait for her, for the rest of the game
       App.later(function () { Voice.sfx('nope'); Voice.say('c4_echo_try'); whenQuiet(function () { playSeq(st.misses >= 2); }); }, 450);
     }
@@ -161,7 +162,7 @@
     if (!st) return;
     again($('#c4-murphy'), 'hop'); Voice.sfx('bark');
     if (st.playing) return;
-    if (st.phase === 'echo') { if (st.turn) { st.misses = Math.max(st.misses, 2); playSeq(true); } return; }
+    if (st.phase === 'echo') { if (st.turn) { st.misses = Math.max(st.misses, 2); st.guided = true; playSeq(true); } return; }   // she asked: the bells now wait for her one at a time
     if (!document.getElementById('c4-next').hidden) { App.point(930, 640, 3000); return; }
     if (!S.tune.length) App.point(BX[1] + 60, BY + 40, 3000); else App.point(934, 470, 3000);
   }
