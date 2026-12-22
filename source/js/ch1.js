@@ -66,7 +66,7 @@
   }
   function begin() {
     var round = ROUNDS[Store.s.c1.round % ROUNDS.length];
-    st = { alive: true, round: round, found: {}, busy: false, lucifer: true, murphyAt: { x: 30, y: 594, s: .78 }, catTaps: 0, done: false, hinting: false, hintSpot: null, first: false };
+    st = { alive: true, round: round, found: {}, turn: App.turns(), flying: 0, lucifer: true, murphyAt: { x: 30, y: 594, s: .78 }, catTaps: 0, done: false, hinting: false, hintSpot: null, first: false };
     var s = Art.kitchen(), id, sp, w;
     for (id in SPOTS) { sp = SPOTS[id]; s += '<g class="spot" data-spot="' + id + '">' + sp.art + '<rect class="hit" x="' + sp.hit[0] + '" y="' + sp.hit[1] + '" width="' + sp.hit[2] + '" height="' + sp.hit[3] + '" fill="transparent"/></g>'; }
     for (id in SPOTS) { w = what(id); if (w.type !== 'empty' && round.tells.indexOf(w.kind) >= 0) s += '<g class="tell" data-for="' + id + '" transform="translate(' + SPOTS[id].cx + ',' + SPOTS[id].cy + ')"><g class="tell-in">' + Art.tell(w.kind) + '</g></g>'; }
@@ -79,9 +79,16 @@
     s += '</g><g id="reveal" transform="translate(0,0) scale(1)"></g>';
     App.show('c1', App.svg(s) + '<div id="treats" hidden></div><button id="c1-next" class="gold-round" hidden aria-label="Go on"><svg viewBox="0 0 100 100"><path d="M30,50 H66 M52,34 L68,50 L52,66" fill="none" stroke="#4a2f00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     st.alive = true;
+    // she left in the middle last time: what she had found is still on the tray
+    Store.s.c1.have.forEach(function (k) { st.found[k] = true; onTray(k); var t = $('.tell[data-for="' + round.items[k] + '"]'); if (t) t.remove(); });
+    if (allFound()) App.later(finish, 700);
     App.scene.querySelectorAll('.spot').forEach(function (g) { g.addEventListener('click', function () { tapSpot(g.dataset.spot); }); });
     $('#lucifer').addEventListener('click', tapLucifer);
     $('#yarn').addEventListener('click', tapYarn);
+    // she may also carry the yarn to the cat: it rolls on from wherever she lets it go
+    App.slide($('#yarn'), 110, function () { return st.lucifer && !st.done ? '<svg viewBox="-46 -46 92 92">' + $('#yarn .yarn-in').innerHTML + '</svg>' : ''; }, function (x, y, px, py) {
+      var p = App.at(px, py); st.yarnAt = { x: p.x, y: Math.min(740, p.y), s: 1 }; $('#yarn').setAttribute('transform', 'translate(' + st.yarnAt.x + ',' + st.yarnAt.y + ') scale(1)'); tapYarn();
+    }, true);
     $('#murphy').addEventListener('click', tapMurphy);
     App.later(function () { Voice.say('c1_start'); }, 500);
     App.idle(nudge, 20000, 30000);
@@ -93,33 +100,39 @@
     return r;
   }
   function closeSpot(id) { var g = $('.spot[data-spot="' + id + '"]'); if (g) g.classList.remove('open'); }
+  function allFound() { return ITEMS.every(function (k) { return st.found[k]; }); }
+  function onTray(kind) { $('.slot[data-slot="' + kind + '"]').classList.add('have'); }
+  /* What she has found flies to its place on the tray by itself, so she can already look somewhere else. */
+  function toTray(kind, sp) {
+    var r = $('#reveal'), f = document.createElementNS('http://www.w3.org/2000/svg', 'g'), i = ITEMS.indexOf(kind);
+    f.setAttribute('pointer-events', 'none'); f.innerHTML = Art.item(kind); r.innerHTML = ''; r.parentNode.appendChild(f); st.flying++;
+    tween(f, { x: sp.x - 45, y: sp.y - 45, s: 1.5 }, { x: 410 + i * 80, y: 20, s: 1.05 }, 700, function () {
+      f.remove(); onTray(kind); Voice.sfx('pop');
+      if (--st.flying === 0 && allFound()) finish();
+    });
+  }
 
   function tapSpot(id) {
-    if (!st || st.busy || st.done) return;
+    if (!st || st.done) return;
     if (id === 'cushion' && st.lucifer) { tapLucifer(); return; }
+    if (st.turn.wait(function () { tapSpot(id); })) return;
     var g = $('.spot[data-spot="' + id + '"]'), sp = SPOTS[id], w = what(id);
-    st.busy = true; g.classList.remove('hinted'); g.classList.add('open'); Voice.sfx('peek');
+    function hide() { $('#reveal').innerHTML = ''; closeSpot(id); }
+    g.classList.remove('hinted'); g.classList.add('open'); Voice.sfx('peek');
     if (w.type === 'item' && !st.found[w.kind]) {
-      var r = reveal(Art.item(w.kind), sp.x, sp.y, 1.5);
+      reveal(Art.item(w.kind), sp.x, sp.y, 1.5);
       Voice.sfx('found'); Voice.say(FOUND_LINE[w.kind]); App.sparkle(sp.x, sp.y, 14);
       if (st.hintSpot === g) clearHint();
       var tell = $('.tell[data-for="' + id + '"]'); if (tell) tell.remove();
-      App.later(function () {
-        var i = ITEMS.indexOf(w.kind);
-        tween(r, { x: sp.x - 45, y: sp.y - 45, s: 1.5 }, { x: 410 + i * 80, y: 20, s: 1.05 }, 700, function () {
-          r.innerHTML = ''; st.found[w.kind] = true;
-          $('.slot[data-slot="' + w.kind + '"]').classList.add('have'); Voice.sfx('pop');
-          closeSpot(id); st.busy = false;
-          if (ITEMS.every(function (k) { return st.found[k]; })) finish();
-        });
-      }, 1100);
+      st.found[w.kind] = true; Store.s.c1.have.push(w.kind); Store.save();
+      st.turn.show(1100, 550, function () { closeSpot(id); toTray(w.kind, sp); });
     } else if (w.type === 'decoy') {
       reveal(w.kind === 'gus' ? Art.mouse('gus') : Art.frog(), sp.x, sp.y - 10, w.kind === 'gus' ? 1.1 : 1.3);
       Voice.sfx('nope'); Voice.say(w.kind === 'gus' ? 'c1_decoy_gus' : 'c1_decoy_frog');
-      App.later(function () { $('#reveal').innerHTML = ''; closeSpot(id); st.busy = false; }, 1900);
+      st.turn.show(1900, 550, hide);
     } else {
       reveal(Art.dust(), sp.x, sp.y, 1.2); Voice.sfx('nope'); Voice.say('c1_decoy_empty');
-      App.later(function () { $('#reveal').innerHTML = ''; closeSpot(id); st.busy = false; }, 1300);
+      st.turn.show(1300, 550, hide);
     }
   }
 
@@ -138,18 +151,20 @@
     if (++st.catTaps >= 2) callYarn();
   }
   function tapYarn() {
-    if (!st || st.busy || st.done) return;
-    var y = $('#yarn'); Voice.sfx('pop');
-    if (!st.lucifer) { again(y, 'wiggle'); return; }
-    st.busy = true; st.lucifer = false; y.classList.remove('call'); clearHint();
+    if (!st || st.done) return;
+    var y = $('#yarn');
+    if (!st.lucifer) { Voice.sfx('pop'); again(y, 'wiggle'); return; }
+    if (st.turn.wait(tapYarn)) return;
+    Voice.sfx('pop'); st.turn.take(); st.lucifer = false; y.classList.remove('call'); clearHint();
     var l = $('#lucifer'); l.classList.add('awake');
-    tween(y, { x: 345, y: 726, s: 1 }, { x: 1090 + App.ex(), y: 740, s: 1 }, 1500);
+    tween(y, st.yarnAt || { x: 345, y: 726, s: 1 }, { x: 1090 + App.ex(), y: 740, s: 1 }, 1500);
     App.later(function () {
       Voice.say('c1_lucifer_moves');
       tween(l, { x: 806, y: 614, s: 1 }, { x: 1080 + App.ex(), y: 650, s: 1 }, 1100, function () {
         // he peeks back in from the edge, out of the way
         l.setAttribute('transform', 'translate(884,476) scale(.8)'); l.classList.add('peek');
-        st.busy = false;
+        y.setAttribute('transform', 'translate(872,566) scale(.7)');       // with the yarn beside him
+        st.turn.free();
       });
     }, 500);
   }
@@ -160,7 +175,7 @@
   }
   /* Murphy's hint: paw prints to a hiding place, which then glows. Runs when he is tapped, and on its own after a quiet while. */
   function hint() {
-    if (!st || st.busy || st.done || st.hinting) return;
+    if (!st || st.turn.busy() || st.done || st.hinting) return;
     var left = ITEMS.filter(function (k) { return !st.found[k]; });
     var free = left.filter(function (k) { return !(st.round.items[k] === 'cushion' && st.lucifer); });
     var from = { x: st.murphyAt.x + 120, y: st.murphyAt.y + 60 };
@@ -183,8 +198,8 @@
     App.later(clearHint, 9000);
   }
   function tapMurphy() {
-    if (!st || st.busy) return;
-    if (st.done) { again($('#murphy'), 'hop'); Voice.sfx('bark'); return; }
+    if (!st) return;
+    if (st.done || st.turn.busy()) { again($('#murphy'), 'hop'); Voice.sfx('bark'); return; }
     hint();
   }
 
@@ -192,7 +207,7 @@
     st.done = true; clearHint();
     // Credit is given here, as soon as everything is found, so leaving by the home button still counts.
     var S = Store.s; st.first = S.c1.done === 0;
-    S.c1.done++; S.c1.round = (S.c1.round + 1) % ROUNDS.length; Store.save();
+    S.c1.done++; S.c1.round = (S.c1.round + 1) % ROUNDS.length; S.c1.have = []; Store.save();
     App.sparkle(512, 52, 26); Voice.sfx('magic');
     var m = $('#murphy'), to = { x: 420, y: 560, s: .95 };
     tween(m, st.murphyAt, to, 900, function () { st.murphyAt = to; });
@@ -201,7 +216,10 @@
       t.innerHTML = ['bone', 'biscuit', 'apple'].map(function (k) {
         return '<button class="treat" data-treat="' + k + '" aria-label="Give Murphy the ' + k + '"><svg viewBox="-4 -4 70 56">' + Art.treat(k) + '</svg></button>';
       }).join('');
-      t.querySelectorAll('.treat').forEach(function (b) { b.onclick = function () { giveTreat(b); }; });
+      t.querySelectorAll('.treat').forEach(function (b) {
+        b.onclick = function () { giveTreat(b); };
+        App.slide(b, 96, function () { return st.treating ? '' : b.innerHTML; }, function () { giveTreat(b, true); }, true);      // wherever she drops it, a dog finds it
+      });
       // Let "You found the ...!" finish before the next instruction starts (but never wait long).
       (function wait(n) {
         if (Voice.busy() && n < 16) { App.later(function () { wait(n + 1); }, 150); return; }
@@ -209,31 +227,31 @@
       })(0);
     }, 900);
   }
-  function giveTreat(b) {
+  function giveTreat(b, carried) {
     if (st.treating) return; st.treating = true; st.treated = true;
     var kind = b.dataset.treat, cls = { bone: 'spin', biscuit: 'jump', apple: 'roll' }[kind];
-    b.classList.add('given'); Voice.sfx('bark');
+    b.classList.add(carried ? 'gone' : 'given'); Voice.sfx('bark');
     var tr = $('#murphy .trick'); tr.classList.remove('spin', 'jump', 'roll'); void tr.getBoundingClientRect(); tr.classList.add(cls);
     App.later(function () { Voice.say('c1_trick'); App.sparkle(500, 600, 16); }, 500);
-    App.later(function () { st.treating = false; b.classList.remove('given'); document.getElementById('c1-next').hidden = false; }, 1500);
+    App.later(function () { st.treating = false; b.classList.remove('given', 'gone'); var n = document.getElementById('c1-next'); n.classList.toggle('up', st.lucifer); n.hidden = false; }, 1500);      // never on the sleeping cat
     document.getElementById('c1-next').onclick = complete;
   }
   function complete() {
     st.alive = false; Voice.sfx('pop');
     if (st.first) App.story('c1_surprise', function () { App.home('c1'); }); else App.home('back');
   }
-  /* After a quiet while Murphy hops and barks to say "ask me" - he does not give the answer unless she taps him.
+  /* After a quiet while Murphy hops and barks and a hand shows him: "ask me". He does not give the answer unless she taps him.
      The one exception is the cat: if the cushion is all that is left, the yarn starts calling. */
   function nudge() {
     if (!st) return;
     if (!st.done) {
-      if (st.busy) return;
+      if (st.turn.busy()) return;
       var left = ITEMS.filter(function (k) { return !st.found[k]; });
       if (st.lucifer && left.length && left.every(function (k) { return st.round.items[k] === 'cushion'; })) { callYarn(); return; }
-      again($('#murphy'), 'hop'); Voice.sfx('bark'); return;
+      again($('#murphy'), 'hop'); Voice.sfx('bark'); App.point(st.murphyAt.x + 88, st.murphyAt.y + 66, 3000); return;
     }
     var n = document.getElementById('c1-next'), t = document.getElementById('treats');
-    if (n && !n.hidden) App.point(930, 600, 3000); else if (t && !t.hidden) App.point(500, 300, 3000);
+    if (n && !n.hidden) App.pointAt('#c1-next', 3000); else if (t && !t.hidden) App.point(500, 300, 3000);
   }
 
   window.Ch1 = { enter: enter, SPOTS: SPOTS, ROUNDS: ROUNDS, ITEMS: ITEMS };

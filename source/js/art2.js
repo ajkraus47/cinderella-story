@@ -18,9 +18,9 @@
     return s + '<circle r="9" fill="#c98a12"/></g>';
   }
   function coachTop(t) {
-    if (t === 1) return '<g class="coach-top"><path d="M180,60 V-52" stroke="#c98a12" stroke-width="8" stroke-linecap="round"/><g transform="translate(180,-58) scale(1.9)">' + Art.sticker('star') + '</g><path d="M150,62 Q180,30 210,62 Z" fill="#ffd65c" stroke="#c98a12" stroke-width="3"/></g>';
-    if (t === 2) return '<g class="coach-top"><g transform="translate(180,36) scale(2.1)">' + Art.sticker('heart') + '</g></g>';
-    return '<g class="coach-top"><g transform="translate(180,40) scale(1.9)">' + Art.sticker('crown') + '</g></g>';
+    if (t === 1) return '<g class="coach-top"><path d="M180,60 V-52" stroke="#c98a12" stroke-width="8" stroke-linecap="round"/><g class="std" transform="translate(180,-58) scale(1.9)">' + Art.sticker('star') + '</g><path d="M150,62 Q180,30 210,62 Z" fill="#ffd65c" stroke="#c98a12" stroke-width="3"/></g>';
+    if (t === 2) return '<g class="coach-top"><g class="std" transform="translate(180,36) scale(2.1)">' + Art.sticker('heart') + '</g></g>';
+    return '<g class="coach-top"><g class="std" transform="translate(180,40) scale(1.9)">' + Art.sticker('crown') + '</g></g>';
   }
   /* The coach in a 360 x 300 box, wheels on the ground at y = 300. c = {color, wheels, top} */
   function coach(c) {
@@ -58,7 +58,7 @@
   /* Fairy Godmother in a 200 x 300 box, wand in her raised right hand. */
   function godmother() {
     return '<g class="godmother">' +
-      '<ellipse cx="100" cy="294" rx="74" ry="8" fill="#000" opacity=".14"/>' +
+      '<ellipse class="shade" cx="100" cy="294" rx="74" ry="8" fill="#000" opacity=".14"/>' +
       '<path d="M100,92 C40,100 22,220 14,288 Q100,304 186,288 C178,220 160,100 100,92 Z" fill="#b9a4ec" stroke="' + INK + '" stroke-width="3"/>' +
       '<path d="M100,96 C84,150 84,230 88,292 M100,96 C116,150 116,230 112,292" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>' +
       '<g class="wand-arm"><path d="M140,130 Q168,112 176,80" fill="none" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/><path d="M140,130 Q168,112 176,80" fill="none" stroke="#b9a4ec" stroke-width="10" stroke-linecap="round"/>' +
@@ -76,7 +76,7 @@
   /* The Prince in a 300 x 470 box, drawn to stand beside Cinderella at the same scale. */
   function prince() {
     return '<g class="prince">' +
-      '<ellipse cx="150" cy="456" rx="90" ry="10" fill="#000" opacity=".14"/>' +
+      '<ellipse class="shade" cx="150" cy="456" rx="90" ry="10" fill="#000" opacity=".14"/>' +
       '<g fill="#2c2640" stroke="' + INK + '" stroke-width="2"><path d="M108,430 h40 v24 h-52 q0,-16 12,-24 Z"/><path d="M152,430 h40 q12,8 12,24 h-52 Z"/></g>' +
       '<g fill="#c9413f" stroke="' + INK + '" stroke-width="2.2"><path d="M112,270 h38 v164 h-36 Z"/><path d="M150,270 h38 l-2,164 h-36 Z"/></g>' +
       '<path d="M96,166 Q76,210 84,250 M204,166 Q224,210 216,250" fill="none" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/>' +
@@ -110,11 +110,11 @@
 
   function garden() {
     var s = Art.wide('garden') + Art.stars(50, 1024, 420, 17) + Art.moon(150, 110, 46) +
-      '<path d="M0,500 Q260,440 520,490 T1024,500 V768 H0 Z" fill="#4f8f6c"/>' +
+      '<path d="M0,500 Q260,440 520,490 T1024,500 V740 H0 Z" fill="#4f8f6c"/>' +
       '<path d="M0,600 Q300,570 600,596 T1024,600 V768 H0 Z" fill="#5fa37a"/>' +
       '<path d="M-440,668 H1464" stroke="#f3e2b3" stroke-width="64" opacity=".92"/><path d="M-440,668 H1464" stroke="#d9c38a" stroke-width="3" stroke-dasharray="6 22"/>';
-    // far pumpkins and a fence
-    s += '<g stroke="#b5651d" stroke-width="2" fill="#d98a3a"><ellipse cx="80" cy="560" rx="24" ry="18"/><ellipse cx="170" cy="548" rx="18" ry="14"/><ellipse cx="770" cy="566" rx="22" ry="17"/></g>';
+    // far pumpkins and a fence, beside the godmother and not behind her
+    s += '<g stroke="#b5651d" stroke-width="2" fill="#d98a3a"><ellipse cx="252" cy="552" rx="17" ry="13"/><ellipse cx="722" cy="556" rx="16" ry="12"/><ellipse cx="770" cy="566" rx="22" ry="17"/></g>';
     s += '<g stroke="#e9defb" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M300,520 V480 M360,516 V476 M420,514 V474 M480,514 V474 M280,496 H500"/></g>';
     // the old tree with one low branch across the road
     s += '<g class="tree"><path d="M908,650 C900,520 930,420 916,300 L972,300 C960,420 990,520 986,650 Z" fill="#7a5230" stroke="#4f3219" stroke-width="4"/>' +
@@ -123,20 +123,21 @@
     return s;
   }
   function ballroom() {
-    var s = Art.wide('ballroom') + '<rect width="1024" height="520" fill="url(#ballwall)"/><rect y="520" width="1024" height="248" fill="url(#ballfloor)"/>';
+    var s = Art.wide('ballroom') + '<rect width="1024" height="484" fill="url(#ballwall)"/><rect y="484" width="1024" height="284" fill="url(#ballfloor)"/>';
     for (var i = -3; i < 9; i++) {      // tall windows, drawn past the core so a wide screen still has them
       var x = 60 + i * 226;
       s += '<g><path d="M' + x + ',470 V190 a70,70 0 0 1 140,0 V470 Z" fill="#1c2260" stroke="#ffd65c" stroke-width="7"/>' +
         '<g transform="translate(' + (x + 10) + ',130)">' + Art.stars(9, 120, 300, 3 + i) + '</g>' +
         '<path d="M' + (x - 14) + ',110 q-18,190 6,360 q34,-60 24,-360 Z M' + (x + 154) + ',110 q18,190 -6,360 q-34,-60 -24,-360 Z" fill="#c9413f" stroke="#8f2c2a" stroke-width="3"/></g>';
     }
-    s += '<path d="M-440,520 H1464" stroke="#8a5a2b" stroke-width="6"/>';
-    for (var j = -4; j < 14; j++) s += '<path d="M' + (j * 110) + ',520 L' + (j * 170 - 330) + ',768" stroke="#a8773c" stroke-width="2" opacity=".5"/>';
-    s += '<path d="M-440,600 H1464 M-440,690 H1464" stroke="#a8773c" stroke-width="2" opacity=".4"/>';
+    s += '<path d="M-440,484 H1464" stroke="#8a5a2b" stroke-width="6"/>';
+    // the boards run on to the lower edge of an upright iPad
+    for (var j = -9; j < 20; j++) s += '<path d="M' + (j * 110) + ',484 l' + (j * 60 - 330) * 2.9 + ',824" stroke="#a8773c" stroke-width="2" opacity=".5"/>';
+    s += '<path d="M-440,528 H1464 M-440,600 H1464 M-440,690 H1464 M-440,800 H1464 M-440,930 H1464 M-440,1080 H1464" stroke="#a8773c" stroke-width="2" opacity=".4"/>';
     return s;
   }
   function chandelier(lit) {
-    return '<g class="chandelier' + (lit ? ' lit' : '') + '"><path d="M0,-90 V0" stroke="#c98a12" stroke-width="5"/>' +
+    return '<g class="chandelier' + (lit ? ' lit' : '') + '"><path d="M0,-900 V0" stroke="#c98a12" stroke-width="5"/>' +
       '<circle class="ch-glow" r="70" cy="24" fill="url(#glow)"/>' +
       '<path d="M-52,10 Q0,54 52,10" fill="none" stroke="#c98a12" stroke-width="7" stroke-linecap="round"/>' +
       '<g class="candles"><rect x="-56" y="-14" width="10" height="24" fill="#fffbe6" stroke="#c98a12" stroke-width="2"/><rect x="-5" y="2" width="10" height="24" fill="#fffbe6" stroke="#c98a12" stroke-width="2"/><rect x="46" y="-14" width="10" height="24" fill="#fffbe6" stroke="#c98a12" stroke-width="2"/></g>' +
@@ -146,9 +147,9 @@
     var s = Art.wide('stairs') + Art.stars(40, 1024, 300, 29) + Art.moon(110, 96, 40) +
       '<rect x="150" y="40" width="724" height="530" fill="#cfc8ee" stroke="#8f86c9" stroke-width="4"/>' +
       '<path d="M130,40 L512,-80 L894,40 Z" fill="#8c7be0" stroke="#5b4bb5" stroke-width="4"/>' +
-      '<g fill="#ffe9a0" stroke="#8f86c9" stroke-width="3"><rect x="200" y="210" width="60" height="110" rx="30"/><rect x="764" y="210" width="60" height="110" rx="30"/></g>' +
-      '<path d="M392,560 V300 a120,120 0 0 1 240,0 V560 Z" fill="#6b4423" stroke="#4f2e13" stroke-width="5"/><path d="M512,184 V560" stroke="#4f2e13" stroke-width="4"/><circle cx="494" cy="400" r="7" fill="#ffd65c"/><circle cx="530" cy="400" r="7" fill="#ffd65c"/>' +
-      '<g id="clock"><circle cx="512" cy="104" r="62" fill="#fffbe6" stroke="#c98a12" stroke-width="8"/><g stroke="#4a3f6b" stroke-width="4" stroke-linecap="round"><path d="M512,52 v10 M512,146 v10 M460,104 h10 M554,104 h10"/></g>' +
+      [200, 764].map(function (x) { return '<g class="win5 toy"><rect class="pane" x="' + x + '" y="210" width="60" height="110" rx="30" fill="#ffe9a0" stroke="#8f86c9" stroke-width="3"/><rect x="' + (x - 22) + '" y="190" width="104" height="150" fill="transparent"/></g>'; }).join('') +
+      '<g id="door5" class="toy"><path d="M392,560 V300 a120,120 0 0 1 240,0 V560 Z" fill="#6b4423" stroke="#4f2e13" stroke-width="5"/><path d="M512,184 V560" stroke="#4f2e13" stroke-width="4"/><path class="gap" d="M512,190 V556" stroke="#ffe27a" stroke-width="16" opacity="0"/><circle cx="494" cy="400" r="7" fill="#ffd65c"/><circle cx="530" cy="400" r="7" fill="#ffd65c"/></g>' +
+      '<g id="clock" class="toy"><circle cx="512" cy="104" r="62" fill="#fffbe6" stroke="#c98a12" stroke-width="8"/><g stroke="#4a3f6b" stroke-width="4" stroke-linecap="round"><path d="M512,52 v10 M512,146 v10 M460,104 h10 M554,104 h10"/></g>' +
       '<path class="clock-hands" d="M512,104 V60 M512,104 V70" stroke="#4a3f6b" stroke-width="7" stroke-linecap="round"/><circle cx="512" cy="104" r="6" fill="#4a3f6b"/></g>' +
       '<rect x="-440" y="560" width="1904" height="748" fill="#4b4a86"/>';
     for (var i = 0; i < 6; i++) {

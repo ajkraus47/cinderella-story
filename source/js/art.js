@@ -34,6 +34,9 @@
       '<linearGradient id="ballwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2f6e"/><stop offset=".7" stop-color="#c9799b"/><stop offset="1" stop-color="#f3c6a0"/></linearGradient>' +
       '<linearGradient id="ballfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d59a"/><stop offset="1" stop-color="#b98a4e"/></linearGradient>' +
       '<linearGradient id="parlour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9e0"/><stop offset="1" stop-color="#e9b9c8"/></linearGradient>' +
+      '<linearGradient id="sky-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#122a66"/><stop offset=".6" stop-color="#4a7fd0"/><stop offset="1" stop-color="#d6ecff"/></linearGradient>' +
+      '<linearGradient id="sky-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f7fe0"/><stop offset=".55" stop-color="#f7a8cf"/><stop offset="1" stop-color="#ffe6c2"/></linearGradient>' +
+      '<linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7ff"/><stop offset="1" stop-color="#9fd0f5"/></linearGradient>' +
       '</defs>';
   }
 
@@ -46,7 +49,7 @@
       case 'bow': return '<g fill="#ff9ec4" stroke="#c94f86" stroke-width="1.4" stroke-linejoin="round"><path d="M0,0 L-14,-9 L-14,9 Z"/><path d="M0,0 L14,-9 L14,9 Z"/><circle r="4"/></g>';
       case 'crown': return '<path d="M-13,8 L-13,-6 L-6,2 L0,-10 L6,2 L13,-6 L13,8 Z" fill="#ffd65c" stroke="#c98a12" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="3" r="2.4" fill="#ee6a6a"/>';
       case 'rose': return '<circle r="10" fill="#ee5f7d" stroke="#a82a4c" stroke-width="1.4"/><path d="M-5,-2 Q0,-9 6,-2 Q2,2 -1,0 Q-3,4 4,5" fill="none" stroke="#a82a4c" stroke-width="1.6" stroke-linecap="round"/><path d="M-7,6 Q-15,8 -13,14 Q-6,14 -4,8 Z" fill="#5fba7d" stroke="#3f8f57" stroke-width="1"/>';
-      case 'moon': return '<path d="M6,-13 A13,13 0 1 0 6,13 A10.5,10.5 0 1 1 6,-13 Z" fill="#ffd65c" stroke="#c98a12" stroke-width="1.8" stroke-linejoin="round"/>';
+      case 'moon': return '<path d="M9,-12 A13,13 0 1 0 9,12 A12.5,12.5 0 0 1 9,-12 Z" fill="#ffd65c" stroke="#c98a12" stroke-width="1.6" stroke-linejoin="round"/>';
     }
     return '';
   }
@@ -60,7 +63,7 @@
            '<path d="' + d + '" fill="none" stroke="#f8d7c0" stroke-width="11" stroke-linecap="round"/>';
   }
 
-  /* Cinderella in a 300 x 470 box. gown = {shape, colors:{part:hex}, stickers:[{t,x,y}]} */
+  /* Cinderella in a 300 x 470 box. gown = {shape, colors:{part:hex}, stickers:[{t,x,y}]}; opts = {pads, glass, lost} */
   function cinderella(gown, opts) {
     gown = gown || {}; opts = opts || {};
     var c = gown.colors || {}, sh = SHAPES[gown.shape || 0] || SHAPES[0];
@@ -69,11 +72,14 @@
     /* pad: an invisible, larger tap area for the small parts, used only in the gown studio. */
     function pad(p, inner) { return opts.pads ? '<g class="part pad" data-part="' + p + '" fill="transparent" stroke="none">' + inner + '</g>' : ''; }
     var s = '<g class="cinderella">';
-    s += '<ellipse cx="150" cy="456" rx="120" ry="10" fill="#000" opacity=".14"/>';
+    s += '<ellipse class="shade" cx="150" cy="456" rx="120" ry="10" fill="#000" opacity=".14"/>';
     // back hair + bun
     s += '<g fill="#f6cf5a" stroke="#c9952a" stroke-width="2"><circle cx="150" cy="24" r="21"/><ellipse cx="150" cy="76" rx="50" ry="47"/></g>';
     s += pad('slippers', '<rect x="88" y="430" width="124" height="38" rx="14"/>');
-    s += part('slippers', '<ellipse cx="118" cy="446" rx="21" ry="9"/><ellipse cx="180" cy="446" rx="21" ry="9"/>');
+    // glass: the two glass slippers, once the lost one has been tried on. lost: one foot is bare, because its slipper lies on the stairs
+    s += opts.glass ? '<g class="std" transform="translate(62,434)">' + Art.slipper() + '</g><g class="std" transform="translate(238,434) scale(-1,1)">' + Art.slipper() + '</g>' :
+      part('slippers', '<ellipse cx="118" cy="446" rx="21" ry="9"/>' + (opts.lost ? '' : '<ellipse cx="180" cy="446" rx="21" ry="9"/>')) +
+      (opts.lost ? '<path d="M166,440 q10,-6 22,0 q12,6 6,12 h-24 q-10,-4 -4,-12 Z" fill="#f8d7c0" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>' : '');
     s += arm('M100,166 Q80,200 86,238') + arm('M200,166 Q220,200 214,238');
     s += '<ellipse cx="86" cy="243" rx="8.5" ry="10" fill="#f8d7c0" stroke="' + INK + '" stroke-width="2"/><ellipse cx="214" cy="243" rx="8.5" ry="10" fill="#f8d7c0" stroke="' + INK + '" stroke-width="2"/>';
     s += part('skirt', '<path d="' + sh.skirt + '"/>');
@@ -81,7 +87,7 @@
     s += part('over', sh.over.map(function (d) { return '<path d="' + d + '"/>'; }).join(''));
     s += part('hem', '<path d="' + sh.hem + '"/>');
     // neck and head
-    s += '<path d="M140,112 h20 v20 q6,9 22,12 h-64 q16,-3 22,-12 Z" fill="#f8d7c0" stroke="#d9a98c" stroke-width="1.5" stroke-linejoin="round"/>';
+    s += '<path d="M140,112 h20 v20 q6,9 22,12 Q150,162 118,144 q16,-3 22,-12 Z" fill="#f8d7c0" stroke="#d9a98c" stroke-width="1.5" stroke-linejoin="round"/>';
     s += part('bodice', '<path d="M118,142 Q150,158 182,142 L176,214 Q150,223 124,214 Z"/>');
     s += part('sleeves', '<ellipse cx="104" cy="154" rx="24" ry="20"/><ellipse cx="196" cy="154" rx="24" ry="20"/>');
     s += pad('sash', '<rect x="116" y="197" width="88" height="40" rx="12"/>');
@@ -103,15 +109,18 @@
   }
 
   /* Murphy in a 200 x 180 box: black coat, feathered white chest blaze, white spot on his head, wagging tail. */
-  function murphy(collar) {
+  function murphy(collar, wear) {
     var K = '#1c1b24', RIM = '#4b4a5c';
+    var on = Art.dressed(wear || Store.s.murphy);   // whatever Grace has dressed him in, on every page of the story
+    if (!wear) wear = Store.s.murphy;
+    if (wear.colors.collar) collar = wear.colors.collar;
     return '<g class="murphy">' +
-      '<ellipse cx="100" cy="174" rx="62" ry="7" fill="#000" opacity=".16"/>' +
+      '<ellipse class="shade" cx="100" cy="174" rx="62" ry="7" fill="#000" opacity=".16"/>' + on.behind +
       '<g class="tail"><path d="M56,140 C24,136 14,104 30,84 C34,104 44,118 62,124 Z" fill="' + K + '" stroke="' + RIM + '" stroke-width="2"/><path d="M30,84 C26,96 30,104 36,108 C34,98 34,92 30,84 Z" fill="#fff"/></g>' +
       '<ellipse cx="100" cy="122" rx="48" ry="50" fill="' + K + '" stroke="' + RIM + '" stroke-width="2"/>' +
-      '<path d="M82,94 Q100,84 118,94 L122,112 L114,108 L118,128 L108,122 L106,146 L100,160 L94,146 L92,122 L82,128 L86,108 L78,112 Z" fill="#fff"/>' +
+      '<path d="M82,94 Q100,84 118,94 L122,112 L114,108 L118,128 L108,122 L106,146 L100,160 L94,146 L92,122 L82,128 L86,108 L78,112 Z" fill="#fff"/>' + on.body +
       '<g stroke="' + RIM + '" stroke-width="2"><ellipse cx="78" cy="166" rx="15" ry="9" fill="' + K + '"/><ellipse cx="122" cy="166" rx="15" ry="9" fill="' + K + '"/></g>' +
-      '<path d="M68,168 h12 M112,168 h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M68,168 h12 M112,168 h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' + on.feet +
       '<g class="head">' +
       '<path d="M68,38 Q38,40 44,88 Q62,82 72,56 Z" fill="' + K + '" stroke="' + RIM + '" stroke-width="2"/>' +
       '<path d="M132,38 Q162,40 156,88 Q138,82 128,56 Z" fill="' + K + '" stroke="' + RIM + '" stroke-width="2"/>' +
@@ -123,11 +132,11 @@
       '<circle cx="87.5" cy="53" r="1.8" fill="#fff"/><circle cx="115.5" cy="53" r="1.8" fill="#fff"/>' +
       '<ellipse cx="100" cy="68" rx="7.5" ry="5.5" fill="#000"/><ellipse cx="98" cy="66.5" rx="2.2" ry="1.3" fill="#fff" opacity=".7"/>' +
       '<path d="M90,78 Q100,86 110,78" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path class="tongue" d="M95,81 Q100,96 105,81 Z" fill="#ff8fa3" stroke="#d45d78" stroke-width="1.2"/>' +
+      '<path class="tongue" d="M95,81 Q100,96 105,81 Z" fill="#ff8fa3" stroke="#d45d78" stroke-width="1.2"/>' + on.head +
       '</g>' +
       '<path d="M72,92 Q100,108 128,92" fill="none" stroke="' + (collar || '#ffd65c') + '" stroke-width="8" stroke-linecap="round"/>' +
       '<path d="M72,92 Q100,108 128,92" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 9"/>' +
-      '<circle cx="100" cy="106" r="6" fill="#ffe27a" stroke="#c98a12" stroke-width="1.5"/>' +
+      '<circle cx="100" cy="106" r="6" fill="#ffe27a" stroke="#c98a12" stroke-width="1.5"/>' + on.neck +
       '</g>';
   }
 
@@ -219,27 +228,26 @@
      so the picture fills an iPad of any shape. Drawn first; the scene itself is drawn on top. */
   function wide(kind) {
     var L = -440, W = 1904, T = -540, B = 768;
+    // each band reaches a little under the next one, or a hairline shows between them on an upright iPad
     function band(y, h, fill) { return '<rect x="' + L + '" y="' + y + '" width="' + W + '" height="' + h + '" fill="' + fill + '"/>'; }
     function side(yl, yr, fill) { return '<rect x="' + L + '" y="' + yl + '" width="' + (-L + 2) + '" height="' + (B - yl + 540) + '" fill="' + fill + '"/><rect x="1022" y="' + yr + '" width="442" height="' + (B - yr + 540) + '" fill="' + fill + '"/>'; }
     var farStars = '<g transform="translate(-440,0)">' + stars(26, 440, 380, 21) + '</g><g transform="translate(1024,0)">' + stars(26, 440, 380, 33) + '</g>';
     var s = '';
     if (kind === 'title' || kind === 'map' || kind === 'garden' || kind === 'stairs') {
-      s += band(T, 540, '#1c2260') + band(0, 768, 'url(#sky-night)') + '<g transform="translate(-440,-300)">' + stars(40, 1904, 300, 51) + '</g>' + farStars;
-      if (kind === 'title') s += side(560, 520, '#5fa37a') + side(660, 620, '#74bf86') + band(B, 540, '#74bf86');
-      if (kind === 'map') s += side(430, 400, '#4f6fb0') + side(520, 470, '#5fa37a') + side(640, 600, '#74bf86') + band(B, 540, '#74bf86');
-      if (kind === 'garden') s += side(500, 500, '#4f8f6c') + side(600, 600, '#5fa37a') + band(B, 540, '#5fa37a');
-      if (kind === 'stairs') s += side(560, 560, '#4b4a86') + band(B, 540, '#4b4a86');
+      s += band(T, 542, '#1c2260') + band(0, 768, 'url(#sky-night)') + '<g transform="translate(-440,-300)">' + stars(40, 1904, 300, 51) + '</g>' + farStars;
+      if (kind === 'garden') s += side(500, 500, '#4f8f6c') + side(600, 600, '#5fa37a') + band(B - 2, 542, '#5fa37a');
+      if (kind === 'stairs') s += side(560, 560, '#4b4a86') + band(B - 2, 542, '#4b4a86');
     } else if (kind === 'kitchen') {
-      s += band(T, 540, '#f9ecd0') + band(0, 768, 'url(#wall)') + band(540, 228, 'url(#wood)') + band(B, 540, '#a87443') + '<path d="M' + L + ',540 H1464" stroke="#8a5a2b" stroke-width="5"/>';
+      s += band(T, 542, '#f9ecd0') + band(0, 768, 'url(#wall)') + band(540, 228, 'url(#wood)') + band(B - 2, 542, '#a87443') + '<path d="M' + L + ',540 H1464" stroke="#8a5a2b" stroke-width="5"/>';
       for (var i = 0; i < 10; i++) { var bx = (i % 2 ? 1040 : -400) + (i * 67) % 330, by = 40 + (i * 113) % 430; s += '<rect x="' + bx + '" y="' + by + '" width="64" height="30" rx="9" fill="none" stroke="#dcc291" stroke-width="2" opacity=".7"/>'; }
     } else if (kind === 'attic') {
-      s += band(T, 540, '#2c2355') + band(0, 768, 'url(#attic)') + band(640, 128, 'url(#wood)') + band(B, 540, '#a87443') +
+      s += band(T, 542, '#2c2355') + band(0, 768, 'url(#attic)') + band(640, 128, 'url(#wood)') + band(B - 2, 542, '#a87443') +
         '<path d="M-440,0 L0,0 L0,120 L-440,223 Z M1464,0 L1024,0 L1024,120 L1464,223 Z" fill="#2c2355"/>' +
         '<path d="M-440,223 L0,120 M1024,120 L1464,223" fill="none" stroke="#8a5a2b" stroke-width="16"/><path d="M' + L + ',640 H1464" stroke="#8a5a2b" stroke-width="5"/>';
     } else if (kind === 'ballroom') {
-      s += band(T, 540, '#5b2f6e') + band(0, 520, 'url(#ballwall)') + band(520, 248, 'url(#ballfloor)') + band(B, 540, '#b98a4e') + '<path d="M' + L + ',520 H1464" stroke="#8a5a2b" stroke-width="6"/>';
+      s += band(T, 542, '#5b2f6e') + band(0, 484, 'url(#ballwall)') + band(484, 284, 'url(#ballfloor)') + band(B - 2, 542, '#b98a4e') + '<path d="M' + L + ',484 H1464" stroke="#8a5a2b" stroke-width="6"/>';
     } else if (kind === 'parlour') {
-      s += band(T, 540, '#f6d9e0') + band(0, 600, 'url(#parlour)') + band(600, 168, 'url(#wood)') + band(B, 540, '#a87443') + '<path d="M' + L + ',600 H1464" stroke="#8a5a2b" stroke-width="5"/>';
+      s += band(T, 542, '#f6d9e0') + band(0, 600, 'url(#parlour)') + band(600, 168, 'url(#wood)') + band(B - 2, 542, '#a87443') + '<path d="M' + L + ',600 H1464" stroke="#8a5a2b" stroke-width="5"/>';
     }
     return s;
   }
@@ -248,9 +256,11 @@
   function map(flags) {
     var s = wide('map') + stars(60, 1024, 380, 11) +
       moon(880, 112, 50) +
-      '<path d="M0,430 Q200,340 420,410 T820,380 T1024,400 V768 H0 Z" fill="#4f6fb0"/>' +
-      '<path d="M0,520 Q260,430 520,500 T1024,470 V768 H0 Z" fill="#5fa37a"/>' +
-      '<path d="M0,640 Q300,560 600,620 T1024,600 V768 H0 Z" fill="#74bf86"/>' +
+      // the hills run on past both edges in one line, so a wide screen shows no seam
+      '<path d="M-440,430 Q-200,520 0,430 Q200,340 420,410 T820,380 T1180,372 T1464,400 V1310 H-440 Z" fill="#4f6fb0"/>' +
+      '<path d="M-440,560 Q-260,610 0,520 Q260,430 520,500 T1024,470 T1464,480 V1310 H-440 Z" fill="#5fa37a"/>' +
+      '<path d="M-440,660 Q-300,720 0,640 Q300,560 600,620 T1024,600 T1464,620 V1310 H-440 Z" fill="#74bf86"/>' +
+      '<path d="M640,574 Q750,604 806,688" fill="none" stroke="#f3e2b3" stroke-width="22" stroke-linecap="round" opacity=".9"/>' +
       '<path d="M150,560 C300,600 380,520 520,580 S760,560 800,430" fill="none" stroke="#f3e2b3" stroke-width="26" stroke-linecap="round" opacity=".9"/>' +
       '<path d="M150,560 C300,600 380,520 520,580 S760,560 800,430" fill="none" stroke="#d9c38a" stroke-width="3" stroke-dasharray="4 16" stroke-linecap="round"/>';
     // palace (chapter 4)
@@ -303,7 +313,7 @@
       '<g stroke="#8a5a2b" stroke-width="2"><rect x="738" y="160" width="34" height="46" rx="6" fill="#f78fb8"/><rect x="930" y="150" width="40" height="56" rx="6" fill="#86dcb4"/></g>';
     // floor
     s += '<rect y="540" width="1024" height="228" fill="url(#wood)"/><path d="M0,540 H1024" stroke="#8a5a2b" stroke-width="5"/>';
-    for (var j = 1; j < 9; j++) s += '<path d="M' + (j * 120 - 40) + ',540 L' + (j * 150 - 180) + ',768" stroke="#94643a" stroke-width="2" opacity=".6"/>';
+    for (var j = -3; j < 14; j++) s += '<path d="M' + (j * 120 - 40) + ',540 l' + (j * 30 - 140) * 3.3 + ',752" stroke="#94643a" stroke-width="2" opacity=".6"/>';      // they run on to the lower edge of an upright iPad
     // table
     s += '<g><rect x="410" y="470" width="14" height="130" fill="#8a5a2b"/><rect x="616" y="470" width="14" height="130" fill="#8a5a2b"/>' +
       '<path d="M372,446 H668 L690,500 Q520,520 350,500 Z" fill="#fff" stroke="#c9b9a0" stroke-width="3"/><path d="M350,500 Q380,520 410,503 Q440,522 470,506 Q500,524 530,507 Q560,524 590,506 Q620,522 650,503 Q676,518 690,500" fill="none" stroke="#f78fb8" stroke-width="4"/></g>';

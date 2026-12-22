@@ -11,7 +11,7 @@
   var DATA = window.CQ_AUDIO_DATA || {};
   var SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   var el = new Audio(), gen = 0, cur = null, pending = null;
-  var soundOn = true, captionsOn = false, missing = {}, capTimer = null, ctx = null;
+  var soundOn = true, captionsOn = false, missing = {}, capTimer = null, ctx = null, waiting = 0;
   var log = (window.__voiceLog = []);
 
   function captionEl() { return document.getElementById('caption'); }
@@ -77,6 +77,7 @@
   }
   function tone(freq, start, dur, type, gain) {
     var c = ac(); if (!c || !soundOn) return;
+    if (c.state === 'running') waiting = 0; else if (++waiting > 8) return;      // a call or Siri has taken the sound away: do not save up the notes
     var o = c.createOscillator(), g = c.createGain();
     o.type = type || 'sine'; o.frequency.value = freq;
     var t = c.currentTime + start;
@@ -92,6 +93,11 @@
     bark: function () { tone(420, 0, 0.09, 'sawtooth', 0.07); tone(520, 0.14, 0.1, 'sawtooth', 0.07); },
     paint: function () { tone(520, 0, 0.14, 'sine', 0.05); },
     pop: function () { tone(880, 0, 0.1, 'sine', 0.06); },
+    snap: function () { tone(1700, 0, 0.04, 'square', 0.03); tone(1100, 0.08, 0.06, 'square', 0.03); },   // the camera
+    bump: function () { tone(150, 0, 0.12, 'triangle', 0.12); },
+    toot: function () { tone(392, 0, 0.16, 'triangle', 0.09); tone(523, 0.18, 0.3, 'triangle', 0.09); },
+    munch: function () { tone(240, 0, 0.07, 'triangle', 0.1); tone(190, 0.09, 0.09, 'triangle', 0.1); },
+    shake: function () { for (var i = 0; i < 7; i++) tone(i % 2 ? 210 : 250, i * 0.08, 0.07, 'triangle', 0.08); },
     twirl: function () { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * 0.12, 0.7, 'sine', 0.09); }); },
     magic: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.09, 0.8, 'sine', 0.07); }); }
   };
@@ -107,6 +113,8 @@
     sfx: function (name) { if (SFX[name]) SFX[name](); },
     /* one bell note, for the ball */
     note: function (f, d) { d = d || 0.7; tone(f, 0, d, 'sine', 0.15); tone(f * 2, 0, d * 0.6, 'sine', 0.045); tone(f * 3, 0, d * 0.3, 'sine', 0.02); },
+    /* a soft low note under a dance */
+    bass: function (f, d) { tone(f, 0, d || 0.5, 'triangle', 0.05); },
     unlock: unlock,
     missing: missing
   };
