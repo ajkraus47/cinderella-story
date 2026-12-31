@@ -144,7 +144,7 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) calc(e
 
 <script>
 'use strict';
-const SHELL_ID = 'd9430e4d536d';
+const SHELL_ID = '185217221da6';
 const $ = (id) => document.getElementById(id);
 const SCOPE = new URL('./', location.href.split('#')[0]).pathname;
 const CODE_KEY = 'gg-code', SEEN_KEY = 'gg-seen';
@@ -214,7 +214,10 @@ let working = null, again = false, first = null, problem = '', checked = 0;
 function check(reason) {
   if (!keys) return Promise.resolve();
   if (working) { again = again || reason === 'asked'; return working; }
-  working = doCheck().then(() => { problem = ''; }, (e) => { problem = navigator.onLine === false ? 'offline' : String(e && e.message || e); })
+  working = doCheck().then(() => { problem = ''; }, (e) => {
+    problem = navigator.onLine === false ? 'offline' : String(e && e.message || e);
+    if (e && e.gone && reason !== 'again') again = true;    // a newer version replaced these files just now: read the list once more
+  })
     .then(() => { working = null; paint(); if (again) { again = false; return check('again'); } });
   return working;
 }
