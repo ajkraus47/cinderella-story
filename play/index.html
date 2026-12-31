@@ -110,7 +110,8 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) calc(e
   <p>This puts one icon on the iPad. After that she only taps the star.</p>
   <ol>
     <li>Tap <b>Share</b> <svg class="shareicon" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 16V2M6 7l5-5 5 5M6 11H3v13h16V11h-3"/></svg> at the top of Safari. If you don’t see it, tap the three dots first.</li>
-    <li>Scroll down and tap <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on if it is offered, then tap <b>Add</b>.</li>
+    <li>Tap <b>View More</b> <svg class="shareicon" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 9l7 8 7-8"/></svg>, then <b>Add to Home Screen</b>. No View More? Scroll down in that window instead.</li>
+    <li>Leave <b>Open as Web App</b> on if it is offered, and tap <b>Add</b>.</li>
     <li>Close Safari and tap the new <b>star</b> on the Home Screen. Stay on Wi-Fi until every picture has filled in.</li>
   </ol>
   <p class="note">If the star asks for the family code, tap <b>Copy the code</b> here first, then paste it there.</p>
@@ -143,7 +144,7 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) calc(e
 
 <script>
 'use strict';
-const SHELL_ID = 'f8aeb73023d9';
+const SHELL_ID = 'd9430e4d536d';
 const $ = (id) => document.getElementById(id);
 const SCOPE = new URL('./', location.href.split('#')[0]).pathname;
 const CODE_KEY = 'gg-code', SEEN_KEY = 'gg-seen';
@@ -461,6 +462,9 @@ async function leave() {
   if (Date.now() - checked > 60000) check('back');
 }
 $('home').onclick = leave;
+// When the iPad is turned, Safari can tell a page its new size a moment too early. Tell the game once more when all is still.
+let turned = 0;
+addEventListener('resize', () => { clearTimeout(turned); turned = setTimeout(() => { try { if (open) open.frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }, 600); });
 addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
 
 /* ---------- a second copy of her things ---------- */
