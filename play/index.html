@@ -1,0 +1,621 @@
+<!doctype html>
+<!--family-app-shell-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131c4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Our Games">
+<title>Our Games</title>
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- No web manifest on purpose: without one, the Home Screen icon keeps the exact address it was
+     made from, and with it the family code after the #. -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#131c4b}
+body{color:#fff8ee;font:17px/1.45 "Avenir Next",Nunito,system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #ffdf83;outline-offset:3px}
+.sky{position:fixed;inset:0;background:
+ radial-gradient(1.6px 1.6px at 12% 22%,#fff8,#0000),radial-gradient(1.4px 1.4px at 78% 14%,#fffa,#0000),radial-gradient(2px 2px at 34% 9%,#ffe9b0,#0000),
+ radial-gradient(1.4px 1.4px at 91% 47%,#fff8,#0000),radial-gradient(1.8px 1.8px at 5% 71%,#ffe9b0,#0000),radial-gradient(1.3px 1.3px at 56% 94%,#fff8,#0000),
+ radial-gradient(1.6px 1.6px at 66% 5%,#fff8,#0000),radial-gradient(1.6px 1.6px at 97% 88%,#ffe9b0,#0000),
+ radial-gradient(ellipse 60% 80% at 20% 75%,#503777a8,#0000),radial-gradient(ellipse 90% 70% at 80% 10%,#305185bf,#0000),linear-gradient(#111d50,#211946)}
+main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 22px) calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 22px)}
+
+/* the picture menu */
+#shelf{display:flex;flex-direction:column;gap:14px}
+#shelf header{display:flex;align-items:center;justify-content:center;min-height:60px;position:relative}
+#shelf h1{font:400 clamp(32px,5.2vmin,58px)/1.1 Marcellus,Georgia,serif;margin:0;text-shadow:0 4px 16px #080923}
+#gear{position:absolute;right:0;top:0;width:60px;height:60px;border:0;border-radius:50%;background:#ffffff1c;display:grid;place-items:center;overflow:hidden}
+#gear svg{width:30px;fill:#fff8ee;position:relative}
+#gear::before{content:"";position:absolute;inset:0;background:#ffdf93;transform:scaleY(0);transform-origin:bottom}
+#gear.held::before{transform:none;transition:transform 1.4s linear}
+#gear.held svg{fill:#202951}
+#cards{flex:1;min-height:0;display:grid;gap:18px;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}
+.card{position:relative;grid-column:span 2;border:0;padding:0;border-radius:30px;overflow:hidden;background:#33406f center/cover;box-shadow:0 8px 0 #080e2d95,0 18px 26px #090d313d;isolation:isolate;transition:transform .16s}
+.card:nth-child(n+4){grid-column:span 3}
+.card:active{transform:scale(.97)}
+.card img{position:absolute;width:auto;max-width:none;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 4px 12px #15204166);pointer-events:none}
+.card b{position:absolute;inset:auto 0 0;padding:44px 84px 17px 22px;text-align:left;font:400 clamp(21px,3vmin,33px)/1.1 Marcellus,Georgia,serif;background:linear-gradient(#0a103700,#0a1037d8 58%,#0a1037f2);text-shadow:0 2px 5px #12112e}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #ffffff7a;pointer-events:none}
+.go{position:absolute;right:16px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#ffdf93;box-shadow:inset 0 0 0 2px #ffedbe,0 4px 0 #8a5b42;display:grid;place-items:center}
+.go svg{width:28px;fill:#302d5e;margin-left:4px}
+.card.wait{background-color:#26305c}
+.card.wait::before{content:"";position:absolute;inset:0;z-index:1;background:#0f1640d0;transform-origin:top;transform:scaleY(calc(1 - var(--done,0)));transition:transform .5s linear}
+.card.wait .go{z-index:2;background:conic-gradient(#ffdf93 calc(var(--done,0)*360deg),#ffffff30 0);box-shadow:none}
+.card.wait .go::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#1b2554}
+.card.wait .go svg{display:none}
+.card.wait b{z-index:2;background:none}
+.card.nudge{animation:nudge .45s}
+.new{position:absolute;right:12px;top:10px;width:54px;z-index:2;filter:drop-shadow(0 3px 5px #0008);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes nudge{25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+@keyframes twinkle{50%{transform:scale(1.12) rotate(8deg)}}
+@media (orientation:portrait){#cards{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.card,.card:nth-child(n+4){grid-column:span 1}.card:nth-child(1){grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.new,.card.nudge{animation:none}.card{transition:none}}
+
+/* the game */
+#stage{position:fixed;inset:0;background:#0d1433;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage iframe{border:0;width:100%;height:100%;display:block;background:inherit}
+/* The house stands where the games keep their own way back, and only while a game shows none itself. */
+#home{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 13px);left:calc(env(safe-area-inset-left) + 14px);width:64px;height:64px;border:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffe1a1;color:#242e57;box-shadow:0 4px 14px #0a102c66,inset 0 0 0 3px #fff6dc;transition:opacity .25s,transform .16s}
+#home[data-at=right]{left:auto;right:calc(env(safe-area-inset-right) + 14px)}
+#home.away{opacity:0;visibility:hidden;pointer-events:none}
+#home:active{transform:scale(.93)}
+#home svg{width:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#opening{position:absolute;inset:0;display:grid;place-items:center;background:inherit;z-index:1;transition:opacity .3s;pointer-events:none}
+#opening img{width:min(26vmin,170px);animation:twinkle 1.5s ease-in-out infinite}
+#opening.off{opacity:0}
+
+/* for grown-ups */
+.sheet{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#080d26b8;z-index:5;overflow:auto}
+.panel{width:min(100%,560px);background:#fff;color:#202949;border-radius:26px;padding:26px 28px 24px;box-shadow:0 24px 50px #060a1e99;-webkit-user-select:text;user-select:text}
+.panel h2{font:400 28px/1.2 Marcellus,Georgia,serif;margin:0 0 8px}
+.panel p{margin:0 0 14px}
+.panel ol{margin:0 0 18px;padding-left:1.35em}.panel li{margin:0 0 9px;padding-left:4px}
+.panel .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.act{border:0;border-radius:15px;padding:13px 19px;min-height:50px;background:#26336f;color:#fff;font-weight:650}
+.act.soft{background:#e6ebf8;color:#202949}
+.act:disabled{opacity:.55}
+.panel input[type=text]{width:100%;font:600 21px/1.2 ui-monospace,Menlo,monospace;padding:14px;border:2px solid #b9c3e2;border-radius:14px;text-transform:uppercase;letter-spacing:.04em;color:#202949;background:#fff}
+.note{color:#56608a;font-size:15px}
+.bad{color:#a1203c;font-weight:600}
+.shareicon{width:21px;height:24px;vertical-align:-5px;stroke:#1b6fe0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<main id="shelf" hidden>
+  <header><h1 id="title"></h1>
+    <button id="gear" aria-label="For grown-ups. Press and hold."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.4h-4L10.600 6a7.600 7.600 0 0 0-1.700 1l-2.400-1-2 3.400 2 1.600a7.600 7.600 0 0 0 0 2l-2 1.600 2 3.400 2.400-1a7.600 7.600 0 0 0 1.700 1l.4 2.600h4l.4-2.600a7.600 7.600 0 0 0 1.700-1l2.400 1 2-3.400zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg></button>
+  </header>
+  <nav id="cards" aria-label="Pick a game"></nav>
+</main>
+
+<section id="stage" hidden aria-label="Game">
+  <div id="opening" aria-hidden="true"><img src="icon-180.png" alt=""></div>
+  <button id="home" aria-label="All the games"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 16 5l12 11M8 13.500V27h16V13.500" /><path d="M13.500 27v-7.500h5V27" fill="currentColor"/></svg></button>
+</section>
+
+<div class="sheet" id="setup" hidden><div class="panel">
+  <h2>One minute of setup</h2>
+  <p>This puts one icon on the iPad. After that she only taps the star.</p>
+  <ol>
+    <li>Tap <b>Share</b> <svg class="shareicon" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 16V2M6 7l5-5 5 5M6 11H3v13h16V11h-3"/></svg> at the top of Safari. If you don’t see it, tap the three dots first.</li>
+    <li>Scroll down and tap <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on if it is offered, then tap <b>Add</b>.</li>
+    <li>Close Safari and tap the new <b>star</b> on the Home Screen. Stay on Wi-Fi until every picture has filled in.</li>
+  </ol>
+  <p class="note">If the star asks for the family code, tap <b>Copy the code</b> here first, then paste it there.</p>
+  <div class="row"><button class="act" id="setup-copy">Copy the code</button><button class="act soft" id="setup-play">Play here in Safari instead</button></div>
+</div></div>
+
+<div class="sheet" id="lock" hidden><div class="panel">
+  <h2>For a grown-up</h2>
+  <p>These games open with your family code or your family link.</p>
+  <form id="lock-form">
+    <input type="text" id="lock-code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Family code or family link" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX">
+    <p id="lock-say" class="note" role="status" style="margin-top:10px">Tap the box, then Paste.</p>
+    <div class="row"><button class="act" type="submit" id="lock-go">Open the games</button><button class="act soft" type="button" id="lock-paste">Paste</button></div>
+  </form>
+</div></div>
+
+<div class="sheet" id="grown" hidden><div class="panel">
+  <h2>For grown-ups</h2>
+  <p id="grown-state"></p>
+  <p class="note">New versions download quietly while this app is open and appear the next time she opens that game. An iPad doesn’t let a web app update while it is closed.</p>
+  <div class="row">
+    <button class="act" id="grown-check">Check for new games now</button>
+    <button class="act soft" id="grown-save">Save a copy of her things</button>
+    <button class="act soft" id="grown-load">Bring a copy back</button>
+    <button class="act soft" id="grown-close">Back to the games</button>
+  </div>
+  <p id="grown-say" class="note" role="status" style="margin:14px 0 0"></p>
+  <input type="file" id="grown-file" accept=".json,application/json,text/plain" hidden>
+</div></div>
+
+<script>
+'use strict';
+const SHELL_ID = 'f8aeb73023d9';
+const $ = (id) => document.getElementById(id);
+const SCOPE = new URL('./', location.href.split('#')[0]).pathname;
+const CODE_KEY = 'gg-code', SEEN_KEY = 'gg-seen';
+const utf8 = (s) => new TextEncoder().encode(s);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const onHomeScreen = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+const inAppleBrowser = navigator.standalone === false;
+
+/* ---------- the lock (same recipe as apps/ipad/lock.mjs) ---------- */
+let keys = null;
+const tidy = (s) => String(s).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+const pretty = (s) => tidy(s).replace(/(.{4})(?=.)/g, '$1-');
+function codeFrom(text) {
+  const m = /#k=([0-9A-Za-z-]+)/.exec(text || '');
+  const t = tidy(m ? m[1] : text || '');
+  return t.length === 20 ? t : null;
+}
+async function useCode(code) {
+  const ikm = await crypto.subtle.importKey('raw', utf8(tidy(code)), 'HKDF', false, ['deriveBits']);
+  const bits = (info) => crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: utf8('family-games-1'), info: utf8(info) }, ikm, 256);
+  const [enc, mac] = await Promise.all([bits('enc'), bits('mac')]);
+  return {
+    enc: await crypto.subtle.importKey('raw', enc, 'AES-GCM', false, ['decrypt']),
+    mac: await crypto.subtle.importKey('raw', mac, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']),
+  };
+}
+async function unseal(k, id, sealed) {
+  const iv = (await crypto.subtle.sign('HMAC', k.mac, utf8('iv:' + id))).slice(0, 12);
+  return crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: utf8(id) }, k.enc, sealed);
+}
+
+/* ---------- what is on this iPad ---------- */
+let list = null;            // the newest list of games that could be opened with the code
+let now = {};               // game -> version that is complete on this iPad
+let open = null;            // { game, tag, frame }
+const files = () => caches.open('gg-files');
+const states = () => caches.open('gg-state');
+const putState = async (name, value) => (await states()).put(SCOPE + 's/' + name, new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } }));
+const getState = async (name) => { const r = await (await states()).match(SCOPE + 's/' + name); return r ? r.json() : null; };
+const last = (path) => path.slice(path.lastIndexOf('/') + 1);
+
+async function fetchSealed(id) {
+  for (let turn = 0; ; turn++) {
+    try {
+      const r = await fetch(SCOPE + 'b/' + id + '.bin');
+      if (r.status === 404) { const e = new Error('gone'); e.gone = true; throw e; }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return await r.arrayBuffer();
+    } catch (e) {
+      if (e.gone || turn >= 4) throw e;
+      await wait(700 * 2 ** turn + Math.random() * 400);
+    }
+  }
+}
+function* parts(buf) {
+  const n = new DataView(buf).getUint32(0);
+  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+  let at = 4 + n;
+  for (const [id, size] of head) { yield [id, new Uint8Array(buf, at, size)]; at += size; }
+}
+
+/* ---------- fetching new versions, quietly ---------- */
+const progress = {};        // game -> 0…1 while it is being fetched
+let working = null, again = false, first = null, problem = '', checked = 0;
+
+function check(reason) {
+  if (!keys) return Promise.resolve();
+  if (working) { again = again || reason === 'asked'; return working; }
+  working = doCheck().then(() => { problem = ''; }, (e) => { problem = navigator.onLine === false ? 'offline' : String(e && e.message || e); })
+    .then(() => { working = null; paint(); if (again) { again = false; return check('again'); } });
+  return working;
+}
+
+async function doCheck() {
+  const r = await fetch(SCOPE + 'latest.json?' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('http ' + r.status);
+  const latest = await r.json();
+  if (!/^[0-9a-f]{32}$/.test(latest.list || '')) throw new Error('not ours');
+  checked = Date.now();
+  if (latest.shell !== SHELL_ID) freshShell(latest.shell);
+  if (!list || list.id !== latest.list) {
+    const next = JSON.parse(new TextDecoder().decode(await unseal(keys, latest.list, await fetchSealed(latest.list))));
+    next.id = latest.list;
+    list = next;
+    await putState('list', list);
+  }
+  await fill();
+}
+
+async function fill() {
+  const box = await files();
+  const have = new Set((await box.keys()).map((q) => last(new URL(q.url).pathname)));
+  const todo = Object.keys(list.games);
+  const missing = (g) => Object.values(list.games[g].files).filter((f) => !have.has(f[0]));
+  for (const g of todo) progress[g] = share(g, have);
+  paint();
+  while (todo.length) {
+    const g = todo.splice(first && todo.includes(first) ? todo.indexOf(first) : 0, 1)[0];
+    const need = new Set(missing(g).map((f) => f[0]));
+    const packs = list.games[g].packs.filter((p) => list.packs[p].some((id) => need.has(id)));
+    // While she is playing, fetch one piece at a time so the game stays smooth.
+    let failed = null;
+    const lane = async () => {
+      while (packs.length && !failed) {
+        const p = packs.shift();
+        try {
+          const plain = await unseal(keys, p, await fetchSealed(p));
+          for (const [id, bytes] of parts(plain)) {
+            if (have.has(id)) continue;
+            await box.put(SCOPE + 'f/' + id, new Response(bytes, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(bytes.length) } }));
+            have.add(id);
+          }
+          progress[g] = share(g, have);
+          paint();
+        } catch (e) { failed = e; }
+      }
+    };
+    await Promise.all(Array.from({ length: open ? 1 : 4 }, lane));
+    if (failed) throw failed;
+    if (missing(g).length) throw new Error('incomplete ' + g);
+    await putState('map/' + g + '@' + list.games[g].v, list.games[g].files);
+    now = { ...now, [g]: list.games[g].v };
+    await putState('now', now);
+    delete progress[g];
+    if (g === 'menu') await dress();
+    paint();
+  }
+  await sweep();
+}
+function share(g, have) {
+  let all = 0, got = 0;
+  for (const f of Object.values(list.games[g].files)) { all += f[2]; if (have.has(f[0])) got += f[2]; }
+  return all ? got / all : 1;
+}
+
+// Take away files that no complete version, and no game that is open, still needs.
+async function sweep() {
+  const keep = new Set(), tags = new Set(Object.keys(now).map((g) => g + '@' + now[g]));
+  if (open) tags.add(open.tag);
+  const s = await states();
+  for (const q of await s.keys()) {
+    const name = decodeURIComponent(new URL(q.url).pathname).split('/s/')[1] || '';
+    if (!name.startsWith('map/')) continue;
+    if (tags.has(name.slice(4))) for (const f of Object.values(await (await s.match(q)).json())) keep.add(f[0]);
+    else await s.delete(q);
+  }
+  const box = await files();
+  for (const q of await box.keys()) if (!keep.has(last(new URL(q.url).pathname))) await box.delete(q);
+}
+
+// If the iPad ever cleared some files, notice before she taps, and fetch them again.
+async function verify() {
+  const have = new Set((await (await files()).keys()).map((q) => last(new URL(q.url).pathname)));
+  let lost = false;
+  for (const g of Object.keys(now)) {
+    const map = await getState('map/' + g + '@' + now[g]);
+    if (!map || Object.values(map).some((f) => !have.has(f[0]))) { delete now[g]; lost = true; }
+  }
+  if (lost) await putState('now', now);
+}
+
+async function freshShell(id) {
+  if (store.get('gg-shell-try') === id || !navigator.serviceWorker.controller) return;
+  const ok = await new Promise((done) => {
+    const c = new MessageChannel();
+    c.port1.onmessage = (e) => done(e.data);
+    navigator.serviceWorker.controller.postMessage('keep-shell', [c.port2]);
+    setTimeout(() => done(false), 15000);
+  });
+  if (!ok) return;
+  store.set('gg-shell-try', id);
+  pendingShell = true;
+  if (!open && !working) location.reload();
+}
+let pendingShell = false;
+
+/* ---------- the picture menu ---------- */
+const PLAY = '<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5Q5 2 8 3.700L19.500 10.600Q21.500 12 19.500 13.400L8 20.300Q5 22 5 19Z"/></svg></span>';
+const STAR = '<svg class="new" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 8 18 20 2-15 14 4 20-17-10-17 10 4-20L4 24l20-2Z" fill="#ffe08a" stroke="#fff6d6" stroke-width="3" stroke-linejoin="round"/></svg>';
+let dressed = '';
+async function dress() {
+  const at = SCOPE + 'g/menu@' + now.menu + '/';
+  if (dressed === at || !list) return;
+  dressed = at;
+  document.title = list.title;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = list.title;
+  $('title').textContent = list.title;
+  if (list.font && window.FontFace) {
+    try { const f = new FontFace('Marcellus', 'url(' + at + list.font + ')'); await f.load(); document.fonts.add(f); } catch (e) {}
+  }
+  paint(true);
+}
+function paint(rebuild) {
+  if (!list || $('shelf').hidden) return;
+  const nav = $('cards'), seen = JSON.parse(store.get(SEEN_KEY) || '{}');
+  if (rebuild || nav.children.length !== list.cards.length) {
+    nav.textContent = '';
+    for (const c of list.cards) {
+      const b = document.createElement('button');
+      b.className = 'card'; b.dataset.game = c.game; b.setAttribute('aria-label', c.name);
+      if (now.menu) {
+        const at = SCOPE + 'g/menu@' + now.menu + '/';
+        b.style.backgroundImage = 'url("' + at + c.bg + '")';
+        if (c.pos) b.style.backgroundPosition = c.pos;
+        for (const l of c.layers || []) {
+          const i = document.createElement('img');
+          i.src = at + l.src; i.alt = ''; i.style.cssText = 'left:' + l.x + '%;top:' + l.y + '%;height:' + l.h + '%';
+          b.append(i);
+        }
+      }
+      const name = document.createElement('b'); name.textContent = c.name; b.append(name);
+      b.insertAdjacentHTML('beforeend', PLAY);
+      b.onclick = () => tapCard(b);
+      nav.append(b);
+    }
+  }
+  for (const b of nav.children) {
+    const g = b.dataset.game, ready = Boolean(now[g]);
+    b.classList.toggle('wait', !ready);
+    b.style.setProperty('--done', ready ? 1 : (progress[g] || 0).toFixed(3));
+    b.setAttribute('aria-disabled', String(!ready));
+    const fresh = ready && seen[g] && seen[g] !== now[g];
+    const star = b.querySelector('.new');
+    if (fresh && !star) b.insertAdjacentHTML('beforeend', STAR); else if (!fresh && star) star.remove();
+  }
+  if (!$('grown').hidden) sayState();
+}
+function tapCard(b) {
+  const g = b.dataset.game;
+  if (now[g]) return play(g);
+  first = g;                       // she wants this one, so it comes next
+  b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge');
+  check('asked');
+}
+
+/* ---------- playing ---------- */
+function play(g) {
+  if (open) return;
+  const card = list.cards.find((c) => c.game === g) || {};
+  const tag = g + '@' + now[g];
+  const frame = document.createElement('iframe');
+  frame.title = card.name || g;
+  frame.allow = 'autoplay; fullscreen';
+  frame.src = SCOPE + 'g/' + tag + '/';
+  open = { game: g, tag, frame };
+  $('stage').style.backgroundColor = card.color || '#0d1433';
+  $('home').dataset.at = card.home || 'left';
+  $('home').className = '';
+  gone = 0; clearInterval(looking); looking = setInterval(mindHome, 250);
+  $('opening').className = '';
+  frame.addEventListener('load', () => settle(frame));
+  $('stage').append(frame);
+  $('stage').hidden = false;
+  $('shelf').hidden = true;
+  const seen = JSON.parse(store.get(SEEN_KEY) || '{}'); seen[g] = now[g]; store.set(SEEN_KEY, JSON.stringify(seen));
+}
+// Inside an activity the game's own button leads back to its first page. Only there does ours take
+// its place, a moment later, so that a second, impatient tap never throws her out of the game.
+let looking = 0, gone = 0;
+const shown = (e) => {
+  if (!e.getClientRects().length) return false;
+  for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = n.ownerDocument.defaultView.getComputedStyle(n); if (c.visibility === 'hidden' || +c.opacity < .05) return false; }
+  return true;
+};
+// One game can lead to another, so go by the address that is really on the screen.
+function cardHere() {
+  let g = open.game;
+  try { g = /\/g\/([a-z]+)@/.exec(open.frame.contentWindow.location.pathname)[1]; } catch (e) {}
+  return list.cards.find((c) => c.game === g) || {};
+}
+function mindHome() {
+  if (!open) return clearInterval(looking);
+  const card = cardHere();
+  let own = false;
+  try { own = Boolean(card.back) && [...open.frame.contentDocument.querySelectorAll(card.back)].some(shown); } catch (e) {}
+  const home = $('home');
+  if (own) { gone = 0; home.classList.add('away'); }
+  else if (home.classList.contains('away') && ++gone >= 4) home.classList.remove('away');
+}
+function settle(frame) {
+  if (!open || open.frame !== frame) return;
+  try {
+    const w = frame.contentWindow, d = w.document;
+    if (w.location.href === 'about:blank') return;
+    // A pinch or a long press must not zoom the page or open a menu in the middle of a game.
+    w.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    // A game's own way out, where it has one, leads to the pictures.
+    d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#family-home"]'); if (a) { e.preventDefault(); leave(); } }, true);
+    const s = d.createElement('style');
+    s.textContent = 'html{overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}:not(input):not(textarea){-webkit-user-select:none;user-select:none}';
+    const card = cardHere();
+    s.textContent += card.css || '';
+    $('home').dataset.at = card.home || 'left';
+    d.head.append(s);
+    w.focus();
+  } catch (e) {}
+  setTimeout(() => { if (open && open.frame === frame) $('opening').className = 'off'; }, 250);
+}
+async function leave() {
+  if (!open) return;
+  const { frame } = open;
+  $('opening').className = '';
+  // Leaving for an empty page first lets the game put its things away and stops every sound.
+  await new Promise((done) => { frame.addEventListener('load', done, { once: true }); setTimeout(done, 600); frame.contentWindow.location.replace('about:blank'); });
+  frame.remove();
+  open = null;
+  clearInterval(looking);
+  $('stage').hidden = true;
+  $('shelf').hidden = false;
+  await dress(); paint();
+  backup();
+  if (pendingShell) return location.reload();
+  if (!working && list) sweep().catch(() => {});
+  if (Date.now() - checked > 60000) check('back');
+}
+$('home').onclick = leave;
+addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+
+/* ---------- a second copy of her things ---------- */
+const mine = (k) => !k.startsWith('gg-');
+const things = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
+function shelfDb() {
+  return new Promise((ok, no) => { const r = indexedDB.open('gg-copies', 1); r.onupgradeneeded = () => r.result.createObjectStore('days'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+async function copies(mode, fn) {
+  const db = await shelfDb();
+  try { return await new Promise((ok, no) => { const t = db.transaction('days', mode), q = fn(t.objectStore('days')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); }
+}
+async function backup() {
+  try {
+    const all = things(); if (!Object.keys(all).length) return;
+    const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    await copies('readwrite', (s) => s.put(all, day));
+    const days = await copies('readonly', (s) => s.getAllKeys());
+    for (const old of days.sort().slice(0, -7)) await copies('readwrite', (s) => s.delete(old));
+  } catch (e) {}
+}
+async function restoreIfEmpty() {
+  try {
+    if (Object.keys(things()).length) return;
+    const days = (await copies('readonly', (s) => s.getAllKeys())).sort();
+    if (!days.length) return;
+    const all = await copies('readonly', (s) => s.get(days[days.length - 1]));
+    for (const k of Object.keys(all)) store.set(k, all[k]);
+  } catch (e) {}
+}
+
+/* ---------- for grown-ups ---------- */
+const day = (t) => new Date(t).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+function sayState() {
+  const waiting = list ? list.cards.filter((c) => !now[c.game]).length : 0;
+  const newer = list ? list.cards.filter((c) => now[c.game] && now[c.game] !== list.games[c.game].v).length : 0;
+  let s = '';
+  if (waiting) s = waiting === 1 ? 'One game is still downloading.' : waiting + ' games are still downloading.';
+  else if (newer) s = 'New versions are downloading.';
+  else if (list) s = 'All ' + list.cards.length + ' games are on this iPad and work without the internet. This version is from ' + day(list.made) + '.';
+  if (problem === 'offline') s += ' There is no internet right now, so it can’t look for new versions.';
+  else if (problem) s += ' The last try to download didn’t finish. It tries again by itself.';
+  $('grown-state').textContent = s;
+}
+let hold = null;
+const press = (e) => { e.preventDefault(); $('gear').classList.add('held'); hold = setTimeout(() => { release(); $('grown-say').textContent = ''; $('grown').hidden = false; sayState(); }, 1400); };
+const release = () => { clearTimeout(hold); $('gear').classList.remove('held'); };
+$('gear').addEventListener('pointerdown', press);
+for (const t of ['pointerup', 'pointerleave', 'pointercancel']) $('gear').addEventListener(t, release);
+$('gear').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat) { $('grown').hidden = false; sayState(); } });
+$('gear').addEventListener('contextmenu', (e) => e.preventDefault());
+$('grown-close').onclick = () => { $('grown').hidden = true; };
+$('grown-check').onclick = async () => {
+  $('grown-check').disabled = true; $('grown-say').textContent = 'Looking…';
+  await check('asked');
+  $('grown-check').disabled = false;
+  $('grown-say').textContent = problem ? 'That didn’t work. Check the Wi-Fi and try again.' : 'Up to date.';
+  sayState();
+};
+$('grown-save').onclick = async () => {
+  await backup();
+  const d = new Date().toISOString().slice(0, 10);
+  const file = new File([JSON.stringify({ family: 1, saved: new Date().toISOString(), things: things() })], 'games-copy-' + d + '.json', { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+    $('grown-say').textContent = 'Saved. Keep the file somewhere safe, such as Files.';
+  } catch (e) { if (e.name !== 'AbortError') $('grown-say').textContent = 'The copy could not be saved here.'; }
+};
+$('grown-load').onclick = () => { $('grown-file').value = ''; $('grown-file').click(); };
+$('grown-file').onchange = async () => {
+  const f = $('grown-file').files[0]; if (!f) return;
+  let all; try { const j = JSON.parse(await f.text()); all = j.family === 1 && j.things && typeof j.things === 'object' ? j.things : null; } catch (e) { all = null; }
+  if (!all) { $('grown-say').textContent = 'That file is not a copy from these games.'; return; }
+  const b = document.createElement('button'); b.className = 'act'; b.textContent = 'Yes, replace what is on this iPad';
+  $('grown-say').textContent = 'Drawings and progress in this copy will replace the ones here. '; $('grown-say').append(b);
+  b.onclick = async () => {
+    await backup();
+    for (const k of Object.keys(all)) if (mine(k) && typeof all[k] === 'string') store.set(k, all[k]);
+    $('grown-say').textContent = 'Her things are back.';
+  };
+};
+
+/* ---------- opening the app ---------- */
+async function unlock(code) {
+  const k = await useCode(code);
+  const kept = await getState('list');
+  if (!kept || store.get(CODE_KEY) !== tidy(code)) {
+    const latest = await (await fetch(SCOPE + 'latest.json?' + Date.now(), { cache: 'no-store' })).json();
+    const plain = await unseal(k, latest.list, await fetchSealed(latest.list));   // throws if the code is wrong
+    list = JSON.parse(new TextDecoder().decode(plain)); list.id = latest.list;
+    await putState('list', list);
+  } else list = kept;
+  keys = k;
+  store.set(CODE_KEY, tidy(code));
+}
+async function start() {
+  if (!('serviceWorker' in navigator) || !window.caches || !window.crypto || !crypto.subtle) {
+    $('lock').hidden = false; $('lock-form').hidden = true;
+    $('lock').querySelector('p').textContent = 'This browser can’t keep the games on the device. Open the family link in Safari, not in a private tab.';
+    return;
+  }
+  const reg = await navigator.serviceWorker.register(SCOPE + 'sw.js', { scope: SCOPE, updateViaCache: 'none' });
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) await Promise.race([new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true })), wait(4000)]);
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.missing) (window.missing = window.missing || []).push(e.data.missing); });
+  setInterval(() => reg.update().catch(() => {}), 6 * 3600e3);
+  const code = codeFrom(location.hash) || store.get(CODE_KEY);
+  if (!code) return ask();
+  try { await unlock(code); } catch (e) {
+    return ask(e && e.name === 'OperationError' ? 'That code doesn’t open these games.' : 'The first time needs the internet. Check the Wi-Fi, then tap Open the games.', code);
+  }
+  if (inAppleBrowser && !store.get('gg-here')) { $('setup').hidden = false; return; }
+  shelf();
+}
+function ask(say, code) {
+  $('lock').hidden = false;
+  if (say) { $('lock-say').textContent = say; $('lock-say').className = 'bad'; }
+  if (code) $('lock-code').value = pretty(code);
+}
+$('lock-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const code = codeFrom($('lock-code').value);
+  if (!code) { ask('A family code has 20 letters and numbers.'); return; }
+  $('lock-go').disabled = true;
+  try { await unlock(code); $('lock').hidden = true; shelf(); } catch (err) { ask(err && err.name === 'OperationError' ? 'That code doesn’t open these games.' : 'No answer. Check the Wi-Fi and try again.'); }
+  $('lock-go').disabled = false;
+};
+$('lock-paste').onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); $('lock-code').value = codeFrom(t) ? pretty(codeFrom(t)) : t.slice(0, 80); if (codeFrom(t)) $('lock-form').requestSubmit ? $('lock-form').requestSubmit() : $('lock-go').click(); }
+  catch (e) { ask('Tap the box and hold, then choose Paste.'); $('lock-code').focus(); }
+};
+$('setup-copy').onclick = async () => {
+  const code = pretty(store.get(CODE_KEY) || '');
+  try { await navigator.clipboard.writeText(code); $('setup-copy').textContent = 'Copied'; } catch (e) { $('setup-copy').textContent = code; }
+};
+$('setup-play').onclick = () => { store.set('gg-here', '1'); $('setup').hidden = true; shelf(); };
+
+async function shelf() {
+  $('shelf').hidden = false;
+  now = (await getState('now')) || {};
+  await verify();
+  await restoreIfEmpty();
+  if (now.menu) await dress();
+  paint(true);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  check('start');
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (keys) backup(); }
+  else if (keys && !$('shelf').hidden || open) { if (Date.now() - checked > 60000) check('back'); }
+});
+addEventListener('online', () => check('online'));
+setInterval(() => { if (!document.hidden) check('timer'); }, 20 * 60e3);
+start().catch((e) => ask('Something went wrong opening the games. Close the app and open it again.'));
+</script>
+</body>
+</html>
